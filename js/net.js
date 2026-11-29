@@ -86,6 +86,7 @@
         done = true;
         uid = user.uid;
         ready = true;
+        watchServerClock();
         db.ref('players/' + uid).update({ lastActive: firebase.database.ServerValue.TIMESTAMP });
         if (onReady) onReady(true);
       }
@@ -135,6 +136,18 @@
     };
   }
 
+  // server clock offset (ms): used by the game clock so timers and daily rewards follow server time
+  function watchServerClock() {
+    try {
+      db.ref('.info/serverTimeOffset').on('value', function (s) {
+        var off = s.val();
+        if (typeof off === 'number' && global.NKClock && global.NKClock.setOffset(off)) {
+          if (global.NKClock.onSynced) global.NKClock.onSynced(off);
+        }
+      });
+    } catch (e) {}
+  }
+
   var syncTimer = null;
   function sync(state, D, E) {
     if (!ready) return;
@@ -149,10 +162,22 @@
   function saveFull(state) {
     if (!ready || isAnonymous()) return;
     clearTimeout(fullTimer);
-    fullTimer = setTimeout(function () {
-      try { db.ref('saves/' + uid).set(state); } catch (e) {}
-    }, 3000);
+    fullTimer = setTimeout(function () { pushFull(state, 0); }, 3000);
   }
+  var fullConflict = false;
+  function pushFull(state, attempt) {
+    try {
+      var ref = db.ref('saves/' + uid);
+      // never overwrite a newer cloud save with an older device's data
+      ref.child('savedAt').once('value').then(function (s) {
+        var remote = s.val() || 0, mine = state.savedAt || 0;
+        if (remote > mine && state.cloudSavedAt !== remote) { fullConflict = true; return; }
+        fullConflict = false;
+        return ref.set(state).then(function () { state.cloudSavedAt = state.savedAt; });
+      }).catch(function () { if (attempt < 4) setTimeout(function () { pushFull(state, attempt + 1); }, 4000 * Math.pow(2, attempt)); });
+    } catch (e) {}
+  }
+  function hasConflict() { return fullConflict; }
   function loadFull(cb) {
     if (!ready) { cb && cb(null); return; }
     db.ref('saves/' + uid).once('value')
@@ -523,7 +548,7 @@
     listFriends: listFriends, sendChat: sendChat, onChat: onChat,
     blockUser: blockUser, reportUser: reportUser,
     signInGoogle: signInGoogle, linkGoogle: linkGoogle, isAnonymous: isAnonymous,
-    takeRedirectError: takeRedirectError, saveFull: saveFull, loadFull: loadFull,
+    takeRedirectError: takeRedirectError, saveFull: saveFull, loadFull: loadFull, hasConflict: hasConflict,
     onRequests: onRequests, onFriends: onFriends,
     myAlliance: myAlliance, listAlliances: listAlliances, createAlliance: createAlliance,
     reportAllianceLoot: reportAllianceLoot, getAllianceWeekly: getAllianceWeekly, claimAllianceWeekly: claimAllianceWeekly,

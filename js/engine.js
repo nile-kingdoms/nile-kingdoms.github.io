@@ -1,10 +1,11 @@
 /* ممالك النيل - core engine: state, economy, timers, missions. No DOM. Node-testable. */
 (function (global) {
   'use strict';
+  function NOW() { return (typeof window !== 'undefined' && window.NKClock) ? window.NKClock.now() : Date.now(); }
   var DATA = (typeof module !== 'undefined') ? require('./data.js') : global.GhazwaData;
   var B = DATA.BUILDINGS, T = DATA.TROOPS;
 
-  function now() { return Date.now(); }
+  function now() { return NOW(); }
   function dayKey(ts) { var d = new Date(ts); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); }
 
   function newGame(name) {
@@ -30,7 +31,7 @@
   }
 
   function addBuilding(s, type, x, y, instant) {
-    var b = { id: s.nextBId++, type: type, x: x, y: y, lvl: 1, readyAt: instant ? null : now() + B[type].levels[0].time * 1000, stored: 0 };
+    var b = { id: s.nextBId++, type: type, x: x, y: y, lvl: 1, startedAt: now(), readyAt: instant ? null : now() + B[type].levels[0].time * 1000, stored: 0 };
     s.buildings.push(b);
     if (instant) track(s, 'buildings_done', 1);
     return b;
@@ -117,6 +118,7 @@
     var lv = B[b.type].levels[b.lvl]; // next level config (index = target lvl)
     if (!pay(s, lv.cost)) return { ok: false, err: 'الموارد مش كفاية' };
     b.lvl += 1;
+    b.startedAt = now();
     b.readyAt = now() + lv.time * 1000;
     return { ok: true };
   }
@@ -181,7 +183,7 @@
   function track(s, metric, amount) {
     if (!amount) return;
     s.stats[metric] = (s.stats[metric] || 0) + amount;
-    var wk = weekKey(Date.now());
+    var wk = weekKey(NOW());
     if (!s.weekly || s.weekly.key !== wk) s.weekly = { key: wk, hunts: 0, wins: 0, loot: 0 };
     if (metric === 'beasts_killed') s.weekly.hunts += amount;
     else if (metric === 'wins') s.weekly.wins += amount;
@@ -199,6 +201,13 @@
       items.push({ id: m.id, text: m.text, goal: m.goal, metric: m.metric, reward: m.reward, progress: 0, claimed: false });
     }
     s.missions = { day: dayKey(t), items: items };
+  }
+  function allMissionsBonus(s) {
+    if (!s.missions || s.missions.bonus) return { ok: false };
+    var all = s.missions.items.every(function (m) { return m.claimed; });
+    if (!all) return { ok: false };
+    s.missions.bonus = true; s.coins += 10; s.missionStreak = (s.missionStreak || 0) + 1;
+    return { ok: true, reward: 10, streak: s.missionStreak };
   }
   function claimMission(s, id) {
     if (!s.missions) return { ok: false };
@@ -299,6 +308,7 @@
       case 'train': return (s.stats.troops_trained || 0) >= 3;
       case 'raid': return (s.stats.attacks || 0) >= 1;
       case 'star': return (s.stats.stars_won || 0) >= 1;
+      case 'hunt': return (s.stats.beasts_killed || 0) >= 1;
       case 'palace2': return palaceLevel(s) >= 2;
     }
     return false;
@@ -491,7 +501,7 @@
     weekKey: weekKey, weeklyGoal: weeklyGoal,
     genDesert: genDesert, beastStats: beastStats, huntPreview: huntPreview, sendHunt: sendHunt, resolveHunts: resolveHunts,
     placeBuilding: placeBuilding, startUpgrade: startUpgrade, speedUp: speedUp, speedUpCost: speedUpCost,
-    collect: collect, train: train, track: track, claimMission: claimMission,
+    collect: collect, train: train, track: track, claimMission: claimMission, allMissionsBonus: allMissionsBonus,
     storageCap: storageCap, armySpace: armySpace, armyUsed: armyUsed, queuedSpace: queuedSpace,
     palaceLevel: palaceLevel, maxLevelFor: maxLevelFor, canPlace: canPlace, canAfford: canAfford, missingList: missingList, genNodes: genNodes, gatherNode: gatherNode,
     hasBarracks: hasBarracks, buildingReady: buildingReady, byId: byId, lvlOf: lvlOf

@@ -31,7 +31,7 @@
     tree: '<svg viewBox="0 0 44 54" aria-hidden="true"><rect x="19" y="30" width="7" height="20" rx="2" fill="#7a4a1d" stroke="#46280c" stroke-width="1.6"/><circle cx="22" cy="19" r="14" fill="#2f9e4f" stroke="#1b6a33" stroke-width="2"/><circle cx="12" cy="27" r="9" fill="#3cb55e" stroke="#1b6a33" stroke-width="2"/><circle cx="33" cy="26" r="9.5" fill="#34a855" stroke="#1b6a33" stroke-width="2"/><circle cx="18" cy="14" r="4" fill="#6fd68a" opacity=".6"/></svg>',
     rock: '<svg viewBox="0 0 48 40" aria-hidden="true"><path d="M3 36l5-17 12-13 14 6 11 12 0 12z" fill="#a4acb6" stroke="#4b535c" stroke-width="2.2" stroke-linejoin="round"/><path d="M8 19l12 5 14-6M20 24l-3 12M34 18l4 16" fill="none" stroke="#5d6670" stroke-width="1.6"/><path d="M20 6l14 6-14 12z" fill="#c4cbd3" opacity=".7"/></svg>',
     orevein: '<svg viewBox="0 0 48 40" aria-hidden="true"><path d="M3 36l4-15 10-14 15 3 12 14 3 12z" fill="#4f5762" stroke="#232930" stroke-width="2.2" stroke-linejoin="round"/><path d="M14 22l5-9 5 6-4 11zM28 26l4-8 5 7-4 8z" fill="#f2b632" stroke="#8a5a0a" stroke-width="1.4"/><path d="M21 12l3 2-3 3z" fill="#7dd3fc"/><circle cx="12" cy="30" r="2" fill="#7dd3fc"/></svg>',
-    worker: '<svg viewBox="0 0 40 52" aria-hidden="true"><path d="M30 6l4 3-12 22-3-2z" fill="#8a8f97" stroke="#3a3f46" stroke-width="1.5"/><path d="M30 6l7-1-2 6z" fill="#8a8f97" stroke="#3a3f46" stroke-width="1.2"/><path d="M20 30l-1 -2 3-2" stroke="#6b4423" stroke-width="3.4" stroke-linecap="round"/><circle cx="16" cy="13" r="6" fill="#f0c9a0" stroke="#7a5230" stroke-width="1.5"/><path d="M9.5 12a6.5 6.5 0 0113 0z" fill="#c9a227" stroke="#7a5d0a" stroke-width="1.5"/><path d="M9 21h14l3 16H6z" fill="#2563a8" stroke="#143a66" stroke-width="1.6" stroke-linejoin="round"/><path d="M10 37v11m10-11v11" stroke="#143a66" stroke-width="4.5" stroke-linecap="round"/><path d="M22 23l8-4" stroke="#f0c9a0" stroke-width="3.6" stroke-linecap="round"/></svg>',
+    worker: '<svg viewBox="0 0 56 70" aria-hidden="true"><ellipse cx="26" cy="66" rx="15" ry="3.6" fill="rgba(60,35,10,.35)"/><g class="w-leg2"><rect x="26.5" y="44" width="6" height="19" rx="2.6" fill="#b9763f" stroke="#7a4a22" stroke-width="1.2"/><path d="M24.5 62.5h10l1.5 3H23z" fill="#8a5a2b" stroke="#4a2c0e" stroke-width="1"/></g><g class="w-leg1"><rect x="19" y="44" width="6" height="19" rx="2.6" fill="#c98a55" stroke="#7a4a22" stroke-width="1.2"/><path d="M17 62.5h10l1.5 3H15.500z" fill="#8a5a2b" stroke="#4a2c0e" stroke-width="1"/></g><g class="w-body"><path d="M15 36h22l3 14H12z" fill="#fbf4e2" stroke="#b9a678" stroke-width="1.4"/><path d="M20 38l-1 11M26 38v11M32 38l1 11" stroke="#d9cba3" stroke-width="1"/><rect x="15" y="33" width="22" height="5" rx="2" fill="#1f5fa8" stroke="#0f3c70" stroke-width="1.2"/><rect x="23" y="33.5" width="6" height="4" rx="1" fill="#f5c542" stroke="#a9780a" stroke-width=".8"/><path d="M16 24q10-4 20 0l1 11H15z" fill="#d9985f" stroke="#7a4a22" stroke-width="1.3"/><path d="M18 24q8 8 16 0" fill="none" stroke="#f5c542" stroke-width="2.4"/><path d="M19 25q7 6 14 0" fill="none" stroke="#1f5fa8" stroke-width="1.4"/><g class="w-arm0"><rect x="10" y="25" width="6" height="13" rx="3" fill="#c98a55" stroke="#7a4a22" stroke-width="1.2" transform="rotate(8 13 26)"/></g><g class="w-head"><rect x="22" y="19" width="8" height="6" rx="2" fill="#c98a55"/><ellipse cx="26" cy="13" rx="8.2" ry="8.8" fill="#dfa066" stroke="#7a4a22" stroke-width="1.3"/><path d="M17.600 12.500Q17 3.500 26 3.500T34.400 12.500L34 20 31 14.500Q26 8.500 21 14.500L18 20z" fill="#fbf4e2" stroke="#b9a678" stroke-width="1.3"/><path d="M19 7.500q7-5 14 0M18 10.500q8-5 16 0" fill="none" stroke="#1f5fa8" stroke-width="1.6"/><path d="M17.800 12.600h16.400" stroke="#f5c542" stroke-width="2"/><circle cx="23" cy="15" r="1.1" fill="#2b1a0a"/><circle cx="29.500" cy="15" r="1.1" fill="#2b1a0a"/><path d="M23.500 19q2.500 1.800 5 0" fill="none" stroke="#7a3b22" stroke-width="1.1" stroke-linecap="round"/></g><g class="w-arm"><rect x="35" y="25" width="6" height="13" rx="3" fill="#dfa066" stroke="#7a4a22" stroke-width="1.2" transform="rotate(-20 38 26)"/><g class="w-tool"><path d="M41 36L50 8" stroke="#8a5a2b" stroke-width="3" stroke-linecap="round"/><path d="M41 36L50 8" stroke="#c28a4a" stroke-width="1" stroke-linecap="round"/><path d="M42 6.500q8-3 11 4l-2.500 1q-2-4-7-2.500z" fill="#8b929b" stroke="#444b55" stroke-width="1.3"/><path d="M42.500 7q5-1.600 8 1" stroke="#d6dbe0" stroke-width="1" fill="none"/><circle cx="41" cy="37" r="3.300" fill="#dfa066" stroke="#7a4a22" stroke-width="1.1"/></g></g></g></svg>',
     plus: IC('<path d="M12 5v14M5 12h14"/>'),
     minus: IC('<path d="M5 12h14"/>'),
     target: IC('<circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="2.2" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/>'),
@@ -73,31 +73,58 @@
     clearTimeout(toast._h);
     toast._h = setTimeout(function () { t.classList.add('hidden'); }, 2200);
   }
+  function NOW() { return (typeof window !== 'undefined' && window.NKClock) ? window.NKClock.now() : Date.now(); }
   var NET = window.GhazwaNet;
   var SFX = window.GhazwaSfx || { click: function () {}, build: function () {}, collect: function () {}, train: function () {}, war: function () {}, hit: function () {}, win: function () {}, lose: function () {} };
   document.addEventListener('click', function (e) {
     if (e.target && e.target.closest && e.target.closest('.btn')) SFX.click();
   });
 
+  var lastBak = 0;
   function save() {
     if (!state) return;
+    state.savedAt = NOW();
     if (NET && NET.isReady() && !NET.isAnonymous()) state.cloudUid = NET.getUid();
-    try { localStorage.setItem(SAVE_KEY, JSON.stringify(state)); } catch (e) {}
+    var json;
+    try { json = JSON.stringify(state); } catch (e) { return; }
+    try {
+      if (NOW() - lastBak > 60000) { var prev = localStorage.getItem(SAVE_KEY); if (prev) localStorage.setItem(SAVE_KEY + '-bak', prev); lastBak = NOW(); }
+      localStorage.setItem(SAVE_KEY, json);
+      if (window.NKClock) NKClock.remember();
+    } catch (e) {
+      if (!save._warned) { save._warned = 1; toast('مساحة التخزين مليانة، التقدم ممكن مايتحفظش'); }
+    }
     if (NET && NET.isReady()) { NET.sync(state, D, E); NET.saveFull(state); NET.publishProfile(state.name, E.palaceLevel(state)); }
   }
-  function load() {
-    try {
-      var raw = localStorage.getItem(SAVE_KEY);
-      if (raw) {
-        var parsed = JSON.parse(raw);
-        if (parsed && parsed.name) {
-          state = E.migrate(parsed);
-          return true;
-        }
-      }
-    } catch (e) {}
-    return false;
+  function tryParse(key) {
+    try { var raw = localStorage.getItem(key); if (!raw) return null; var p = JSON.parse(raw); return p && p.name ? p : null; } catch (e) { return null; }
   }
+  function load() {
+    var parsed = tryParse(SAVE_KEY), fromBak = false;
+    if (!parsed) { parsed = tryParse(SAVE_KEY + '-bak'); fromBak = !!parsed; }
+    if (!parsed) return false;
+    state = E.migrate(parsed);
+    if (fromBak) setTimeout(function () { toast('رجّعنا آخر نسخة محفوظة احتياطياً'); }, 800);
+    rebaseClock();
+    return true;
+  }
+  // timestamps in saves follow the trusted (server) clock: shift them once when the device clock was off
+  function shiftTimes(o, delta, depth) {
+    if (!o || typeof o !== 'object' || depth > 8) return;
+    Object.keys(o).forEach(function (k) {
+      var v = o[k];
+      if (typeof v === 'number') { if (v > 1.4e12 && v < 3e12) o[k] = v + delta; }
+      else if (v && typeof v === 'object') shiftTimes(v, delta, (depth || 0) + 1);
+    });
+  }
+  function rebaseClock() {
+    if (!state || !window.NKClock || !NKClock.known()) return;
+    var off = NKClock.offset(), delta = off - (state.clockApplied || 0);
+    if (Math.abs(delta) > 30000) { shiftTimes(state, delta, 0); state.clockApplied = off; save(); if (typeof renderAll === 'function') renderAll(); }
+  }
+  if (window.NKClock) NKClock.onSynced = rebaseClock;
+  window.addEventListener('pagehide', function () { save(); });
+  document.addEventListener('visibilitychange', function () { if (document.hidden) save(); });
   function err(res) { if (res && res.err) toast(res.err); return res; }
 
   // ---------- modal ----------
@@ -121,13 +148,13 @@
   }
 
   // ---------- village ----------
-  var GOAL_TAB = { collect: 'village', build: 'village', train: 'army', raid: 'map', star: 'map', palace2: 'village' };
+  var GOAL_TAB = { collect: 'village', build: 'village', train: 'army', raid: 'map', star: 'map', hunt: 'map', palace2: 'village' };
   function nextGoal() {
     var st = E.questStatus(state);
     if (!st.allDone) return { title: st.quest.text, head: 'طريق الملك ' + (st.idx + 1) + '/' + st.total, ready: st.ready, reward: st.quest.reward, go: GOAL_TAB[st.quest.id] || 'village', quest: true };
     var pal = E.palaceLevel(state);
     if (pal < D.MAX_LEVEL) { var nt = D.PALACE_TIERS[pal + 1]; return { title: 'طوّر القصر لمستوى ' + nt.name, head: 'هدفك الجاي', sub: 'يفتح: ' + nt.unlock, go: 'village' }; }
-    var hasElite = state.desert && state.desert.beasts.some(function (x) { return x.elite && x.deadUntil <= Date.now(); });
+    var hasElite = state.desert && state.desert.beasts.some(function (x) { return x.elite && x.deadUntil <= NOW(); });
     if (hasElite) return { title: 'اصطد وحش نخبة (عليه نجمة ذهبية)', head: 'هدفك الجاي', sub: 'غنيمته ×٢.٥', go: 'map' };
     return { title: 'انضم لتحالف وحقق هدف الأسبوع', head: 'هدفك الجاي', go: 'alliance' };
   }
@@ -149,6 +176,7 @@
     if (g.ready) {
       $('q-claim').addEventListener('click', function (ev) {
         ev.stopPropagation();
+        if (this.disabled) return; this.disabled = true;
         var done = E.claimQuest(state);
         if (!done) return;
         SFX.win(); save();
@@ -169,7 +197,7 @@
     var host = $('screen-village');
     if (!host) return;
     var b = $('event-banner');
-    if (!E.nileEventActive(Date.now())) { if (b) b.remove(); return; }
+    if (!E.nileEventActive(NOW())) { if (b) b.remove(); return; }
     if (!b) {
       b = document.createElement('div');
       b.id = 'event-banner';
@@ -177,15 +205,50 @@
       b.style.cssText = 'background:linear-gradient(135deg,#d4a017,#f0c040);color:#3a2a00;text-align:center;font-weight:bold;border:2px solid #8a6a00';
       host.insertBefore(b, host.firstChild);
     }
-    b.innerHTML = '⚱️ كنز النيل! الغنائم مضاعفة ×' + D.NILE_EVENT.LOOT_MULT + ' — ينتهي بعد ' + fmtTime(E.nileEventEndsAt(Date.now()) - Date.now()) + ' ⏳';
+    b.innerHTML = '⚱️ كنز النيل! الغنائم مضاعفة ×' + D.NILE_EVENT.LOOT_MULT + ' — ينتهي بعد ' + fmtTime(E.nileEventEndsAt(NOW()) - NOW()) + ' ⏳';
   }
 
+  var villageKey = '';
+  var SMOKERS = { barracks: [[78, 8]], mine: [[70, 12], [30, 10]], camp: [[50, 22]], palace: [[18, 8], [82, 8]], storage: [] };
+  function lifeLayer(grid) {
+    var L = grid.querySelector('.v-life');
+    if (L) return L;
+    L = document.createElement('div'); L.className = 'v-life';
+    var paths = [
+      { y: 8, a: 6, b: 86, d: 26 }, { y: 47, a: 4, b: 70, d: 31 }, { y: 62, a: 20, b: 92, d: 23 },
+      { y: 88, a: 2, b: 80, d: 29 }, { y: 30, a: 10, b: 60, d: 34 }, { y: 75, a: 8, b: 50, d: 28 }
+    ];
+    var n = Math.min(6, 2 + Math.floor(state.buildings.length / 3));
+    for (var i = 0; i < n; i++) {
+      var p = paths[i], w = document.createElement('div');
+      w.className = 'v-walker';
+      w.style.cssText = 'top:' + p.y + '%;--a:' + p.a + '%;--b:' + p.b + '%;animation-duration:' + p.d + 's;animation-delay:-' + (i * 7) + 's';
+      w.innerHTML = '<div class="wm-unit walking v-u"><div class="wu-fig">' + ICONS.worker + '</div></div>';
+      L.appendChild(w);
+    }
+    grid.appendChild(L);
+    return L;
+  }
   function renderVillage() {
     renderEventBanner();
     renderQuestCard();
     var grid = $('village-grid');
-    grid.innerHTML = '';
+    var nowT = NOW();
+    var key = placing + '|' + state.buildings.map(function (b) { return [b.id, b.type, b.x, b.y, b.lvl, b.readyAt ? 1 : 0, (b.stored || 0) >= 1 ? 1 : 0].join(','); }).join(';');
+    if (key === villageKey && grid.querySelector('.bld')) {
+      // same layout: only refresh the timers and progress bars so animations keep running
+      state.buildings.forEach(function (b) {
+        if (!b.readyAt) return;
+        var el = grid.querySelector('.bld[data-id="' + b.id + '"]'); if (!el) return;
+        var t = el.querySelector('.b-timer'); if (t) t.textContent = fmtTime(b.readyAt - nowT);
+        var p = el.querySelector('.b-prog > div');
+        if (p) { var st = b.startedAt || (b.readyAt - 60000); p.style.width = Math.max(4, Math.min(100, (nowT - st) / (b.readyAt - st) * 100)) + '%'; }
+      });
+      return;
+    }
+    villageKey = key;
     grid.classList.toggle('wall-mode', placing === 'wall');
+    Array.prototype.slice.call(grid.children).forEach(function (ch) { if (!ch.classList.contains('v-life')) grid.removeChild(ch); });
     // cells
     for (var y = 0; y < D.GRID; y++) for (var x = 0; x < D.GRID; x++) {
       var c = document.createElement('div');
@@ -196,24 +259,34 @@
       }
       grid.appendChild(c);
     }
+    var life = lifeLayer(grid);
+    life.style.display = placing ? 'none' : '';
     // buildings
-    var nowT = Date.now();
     state.buildings.forEach(function (b) {
       var cfg = D.BUILDINGS[b.type];
       var el = document.createElement('div');
-      el.className = 'bld b-size' + cfg.size + (b.readyAt ? ' working' : '');
+      var lvl = E.lvlOf(b);
+      el.className = 'bld b-size' + cfg.size + (b.readyAt ? ' working' : '') + ' lv' + lvl;
+      el.dataset.id = b.id;
       el.style.gridColumn = (b.x + 1) + ' / span ' + cfg.size;
       el.style.gridRow = (b.y + 1) + ' / span ' + cfg.size;
-      var lvl = E.lvlOf(b);
       var ART = { palace: 1, mine: 1, farm: 1, storage: 1, barracks: 1, camp: 1, tower: 1, wall: 1 };
       var html = ART[b.type]
         ? '<img class="b-img" src="assets/bld-' + b.type + '.png" alt="">'
         : '<span class="b-emoji">' + cfg.emoji + '</span>';
       if (ART[b.type]) el.classList.add('has-art');
       if (b.readyAt) {
-        html += '<span class="b-timer">' + fmtTime(b.readyAt - nowT) + '</span>';
-      } else if ((b.type === 'mine' || b.type === 'farm') && (b.stored || 0) >= 1) {
-        html += '<span class="b-collect">' + (b.type === 'mine' ? '🪙' : '🌾') + '</span>';
+        var st = b.startedAt || (b.readyAt - 60000);
+        html += '<span class="b-scaf"></span><span class="b-hammer"><span class="wm-unit mining v-u"><span class="wu-fig">' + ICONS.worker + '</span></span></span><span class="b-dust"><i></i><i></i><i></i></span>' +
+          '<span class="b-prog"><div style="width:' + Math.max(4, Math.min(100, (nowT - st) / (b.readyAt - st) * 100)) + '%"></div></span>' +
+          '<span class="b-timer">' + fmtTime(b.readyAt - nowT) + '</span>';
+      } else {
+        if (b.type !== 'wall') html += '<span class="b-lvl l' + lvl + '"><b>' + lvl + '</b></span>';
+        var sm = SMOKERS[b.type];
+        if (sm && sm.length && b.type !== 'wall') sm.forEach(function (p) { html += '<span class="b-smoke" style="left:' + p[0] + '%;top:' + p[1] + '%"><i></i><i></i><i></i></span>'; });
+        if ((b.type === 'mine' || b.type === 'farm') && (b.stored || 0) >= 1) {
+          html += '<span class="b-collect">' + (b.type === 'mine' ? '🪙' : '🌾') + '</span>';
+        }
       }
       el.innerHTML = html;
       el.title = cfg.name + ' ' + lvl;
@@ -273,7 +346,7 @@
     var cfg = D.BUILDINGS[b.type];
     var lvl = E.lvlOf(b);
     var lv = cfg.levels[lvl - 1];
-    var nowT = Date.now();
+    var nowT = NOW();
     var html = '<div class="row-flex"><img class="b-modal-img" src="assets/bld-' + b.type + '.png" alt="">' +
       '<div class="grow"><h3>' + cfg.name + ' <span class="pill">مس ' + lvl + '</span></h3>' +
       '<div class="muted">' + cfg.desc + '</div></div></div>';
@@ -376,7 +449,7 @@
     });
     var q = $('train-queue');
     q.innerHTML = '';
-    var nowT = Date.now();
+    var nowT = NOW();
     state.training.forEach(function (item, i) {
       var t = D.TROOPS[item.troop];
       var div = document.createElement('div');
@@ -646,7 +719,7 @@
     items.innerHTML = ''; wm.items = {};
     if (!mapEntries) mapEntries = AI.genMap(MAP_SEED, state.name);
     var myPal = E.palaceLevel(state);
-    var lootMult = E.nileEventActive(Date.now()) ? D.NILE_EVENT.LOOT_MULT : 1;
+    var lootMult = E.nileEventActive(NOW()) ? D.NILE_EVENT.LOOT_MULT : 1;
     var i;
     // AI kingdoms
     mapEntries.filter(function (e2) { return e2.kind === 'ai'; }).forEach(function (e2) {
@@ -666,7 +739,7 @@
     worldPlayers().forEach(function (e2) {
       var isF = !!wm.friends[e2.id];
       var p = nudgeFromMe(isF ? polar(e2.id, 240, 420) : polar(e2.id, 320, 760));
-      var shielded = e2.snapshot && e2.snapshot.createdAt && (Date.now() - e2.snapshot.createdAt < 172800000);
+      var shielded = e2.snapshot && e2.snapshot.createdAt && (NOW() - e2.snapshot.createdAt < 172800000);
       addItem('p-' + e2.id, isF ? 'friend' : 'player', p.x, p.y,
         '<img src="assets/bld-palace.png" style="width:' + (62 + e2.palaceLvl * 8) + 'px" alt="">' + (isF ? '<div class="wm-badge">صديق</div>' : '') + (shielded ? '<div class="wm-badge sh">' + ICONS.shield + '</div>' : '') +
         '<div class="wm-name">' + esc(e2.name) + '</div><div class="wm-lvl">' + starsOf(e2.palaceLvl) + '</div>' + (isF ? '' : threatChip(e2)) + '<span class="tap-ring"></span>',
@@ -681,21 +754,21 @@
         $('m-close').addEventListener('click', closeModal);
       });
     // beasts + chests
-    E.genDesert(state, Date.now());
+    E.genDesert(state, NOW());
     state.desert.beasts.forEach(function (b) {
       var cfg = D.BEASTS[b.type], hp0 = E.huntPreview(state, b), tcls = hp0.locked ? 'lock' : hp0.canWin ? 'ok' : 'hard';
       var pips = ''; for (var pp = 0; pp < hp0.minPal; pp++) pips += '<i></i>';
       addItem(b.id, 'beast', b.x, b.y, '<div class="bthreat bt-' + tcls + (b.elite ? ' elite' : '') + '">' + pips + (b.elite ? '<b>★</b>' : '') + '</div><div class="bw"><img src="assets/beast-' + b.type + '.png" style="width:' + BEAST_PX[b.type] + 'px" alt=""></div><span class="beast-name">' + cfg.name + '</span><span class="beast-timer hidden"></span><span class="wm-hunting hidden">' + ICONS.swords + '</span>',
-        function () { if (b.deadUntil <= Date.now()) huntModal(b); else toast('الوحش ده اتصاد، هيرجع بعد ' + fmtTime(b.deadUntil - Date.now())); });
+        function () { if (b.deadUntil <= NOW()) huntModal(b); else toast('الوحش ده اتصاد، هيرجع بعد ' + fmtTime(b.deadUntil - NOW())); });
       var bi = wm.items[b.id]; if (b.elite) bi.el.classList.add('elite-beast'); bi.beast = b; bi.hx = b.x; bi.hy = b.y; bi.cx = b.x; bi.cy = b.y; bi.tx = b.x; bi.ty = b.y; bi.wait = Math.random() * 1.5; bi.sp = 34 + Math.random() * 26; bi.flip = 1;
     });
     (state.desert.chests || []).forEach(function (ch) {
       addItem(ch.id, 'chest', ch.x, ch.y, '<div class="wm-chest">' + ICONS.chest + '</div>',
         function () {
-          if (ch.nextAt > Date.now()) { toast('الكنز ده اتاخد، يرجع بعد ' + fmtTime(ch.nextAt - Date.now())); return; }
+          if (ch.nextAt > NOW()) { toast('الكنز ده اتاخد، يرجع بعد ' + fmtTime(ch.nextAt - NOW())); return; }
           var cap = E.storageCap(state);
           state.res.gold = Math.min(cap, state.res.gold + ch.gold); state.res.food = Math.min(cap, state.res.food + ch.food);
-          ch.nextAt = Date.now() + 1800000; SFX.win();
+          ch.nextAt = NOW() + 1800000; SFX.win();
           toast('لقيت كنز! +🪙' + ch.gold + ' +🌾' + ch.food); save(); renderHud(); updateWorld();
         });
       wm.items[ch.id].chest = ch;
@@ -732,7 +805,7 @@
     m.style.left = p.x + 'px'; m.style.top = p.y + 'px'; m.className = 'on';
   }
   function sendUnitToNode(n) {
-    if (n.nextAt > Date.now()) { toast('اتجمّع، هيرجع بعد ' + fmtTime(n.nextAt - Date.now())); return; }
+    if (n.nextAt > NOW()) { toast('اتجمّع، هيرجع بعد ' + fmtTime(n.nextAt - NOW())); return; }
     setUnitTarget(n.x + 18, n.y + 12);
     wm.u.act = n.id;
     toast('عاملك رايح لـ' + D.NODE_TYPES[n.type].name);
@@ -741,7 +814,7 @@
     var u = wm.items.unit;
     if (!u || !wm.u || !state) return;
     var r = wm.u, st = state.unit;
-    var nowT = Date.now();
+    var nowT = NOW();
     if (r.moving) {
       var dx = r.tx - st.x, dy = r.ty - st.y, d = Math.sqrt(dx * dx + dy * dy);
       if (d < 4) {
@@ -798,7 +871,7 @@
     var dt = Math.min(0.1, (ts - lastWalk) / 1000); lastWalk = ts;
     if (wm.ready && state && wm.items.unit) unitStep(dt);
     if (!wm.ready || tab !== 'map' || !state || !state.desert) return;
-    var nowT = Date.now();
+    var nowT = NOW();
     var hunting = {};
     state.hunts.forEach(function (x) { hunting[x.beastId] = 1; });
     Object.keys(wm.items).forEach(function (id) {
@@ -871,7 +944,7 @@
   var lastHuntSeen = 0;
   function updateWorld() {
     if (!wm.ready || !state || !state.desert) return;
-    var nowT = Date.now();
+    var nowT = NOW();
     if (state.lastHunt && state.lastHunt.ts > lastHuntSeen) {
       lastHuntSeen = state.lastHunt.ts;
       var h = state.lastHunt;
@@ -975,7 +1048,7 @@
     if (!wm.ready) initWorldUI();
     drawTerrain();
     if (window.__testFriends) wm.friends = window.__testFriends;
-    E.genDesert(state, Date.now());
+    E.genDesert(state, NOW());
     if (NET && NET.isReady() && !wm.fetching) {
       wm.fetching = true;
       NET.listFriends(function (fr) {
@@ -1034,7 +1107,10 @@
     var v = entry.kind === 'player'
       ? { buildings: entry.snapshot.buildings, loot: entry.snapshot.res || { gold: 0, food: 0 } }
       : AI.genVillage(entry.villageSeed, entry.palaceLvl, entry.arch);
-    var mult = E.nileEventActive(Date.now()) ? D.NILE_EVENT.LOOT_MULT : 1;
+    var mult = E.nileEventActive(NOW()) ? D.NILE_EVENT.LOOT_MULT : 1;
+    var rep = repeatInfo(entry.id);
+    if (rep.coolMs > 0) { toast('الجيش لسه راجع، استنى ' + fmtTime(rep.coolMs) + ' قبل ما تهاجم نفس المملكة'); return; }
+    mult *= rep.mult;
     var intel = intelFor(v.buildings);
     var deployPrev = deployFor(state.troops, edge);
     var defB = v.buildings.map(function (b) { return { type: b.type, x: b.x, y: b.y, lvl: b.lvl }; });
@@ -1055,7 +1131,7 @@
       (tips.length ? '<div class="card pv-tips"><b>نصائح</b><ul>' + tips.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul></div>' : '') +
       '<div class="card"><div class="muted">الغنيمة عند التدمير الكامل:</div>' +
       '<b>🪙' + fmt(v.loot.gold * D.LOOT_RATIO * mult) + ' · 🌾' + fmt(v.loot.food * D.LOOT_RATIO * mult) + '</b>' +
-      (mult > 1 ? '<div class="muted">⚱️ مضاعفة بمناسبة كنز النيل</div>' : '') + '</div>' +
+      (E.nileEventActive(NOW()) ? '<div class="muted">⚱️ مضاعفة بمناسبة كنز النيل</div>' : '') + (rep.hits ? '<div class="muted">الغنيمة نزلت لـ' + Math.round(rep.mult * 100) + '% لأنك هاجمتهم ' + rep.hits + ' مرة آخر ساعة</div>' : '') + '</div>' +
       '<div class="modal-actions"><button class="btn btn-danger" id="m-attack">ابدأ الهجوم ⚔️</button>' +
       '<button class="btn" id="m-close">رجوع</button></div>';
     openModal(html);
@@ -1069,7 +1145,14 @@
     $('m-close').addEventListener('click', closeModal);
   }
 
+  function repeatInfo(id) {
+    var t = NOW(), log = ((state.attackLog || {})[id] || []).filter(function (x) { return t - x < 3600000; });
+    var last = log.length ? log[log.length - 1] : 0;
+    return { hits: log.length, mult: Math.pow(0.5, log.length), coolMs: last ? Math.max(0, 300000 - (t - last)) : 0 };
+  }
   function startBattle(entry, village, edge) {
+    var rc = repeatInfo(entry.id);
+    if (rc.coolMs > 0) { toast('الجيش لسه راجع، استنى ' + fmtTime(rc.coolMs) + ' قبل ما تهاجم نفس المملكة'); return; }
     SFX.war();
     var deploy = deployFor(state.troops, edge || 'west');
     var sent = {};
@@ -1078,9 +1161,16 @@
     Object.keys(sent).forEach(function (k) { state.troops[k] -= sent[k]; });
     E.track(state, 'attacks', 1);
 
-    var seed = (Date.now() % 2147483647) >>> 0;
+    var seed = (NOW() % 2147483647) >>> 0;
     var defB = village.buildings.map(function (b) { return { type: b.type, x: b.x, y: b.y, lvl: b.lvl }; });
-    var sim = BT.simulate(defB, deploy, village.loot, seed);
+    var ri = repeatInfo(entry.id);
+    var pool = { gold: Math.round((village.loot.gold || 0) * ri.mult), food: Math.round((village.loot.food || 0) * ri.mult) };
+    var sim = BT.simulate(defB, deploy, pool, seed);
+    // the result is decided and saved now: closing the app or reloading can't undo a bad fight
+    if (!state.attackLog) state.attackLog = {};
+    (state.attackLog[entry.id] = state.attackLog[entry.id] || []).push(NOW());
+    state.pending = { entry: { id: entry.id, kind: entry.kind, name: entry.name }, sent: sim.sent, result: sim.result, ts: NOW() };
+    save();
 
     battle = { sim: sim, frame: 0, entry: entry, deploy: deploy };
     showScreen('battle');
@@ -1170,16 +1260,18 @@
     $('battle-pct').textContent = Math.round(100 * (1 - left / tot)) + '%';
   }
 
-  function endBattle() {
-    var r = battle.sim.result;
+  function endBattle(simArg, entryArg) {
+    if (!simArg) { if (!battle || battle.done) return; battle.done = true; }
+    var sim = simArg || battle.sim, bEntry = entryArg || battle.entry;
+    var r = sim.result;
     if (r.stars > 0) SFX.win(); else SFX.lose();
-    clearInterval(battle.iv);
+    if (battle) clearInterval(battle.iv);
     // apply outcome
     // loot is capped by what the surviving army can carry (100 + 20 per survivor)
     var survivorCount = 0;
     Object.keys(r.survivors).forEach(function (k) { survivorCount += r.survivors[k]; state.troops[k] += r.survivors[k]; });
     var carry = 100 + survivorCount * 20;
-    var eventMult = E.nileEventActive(Date.now()) ? D.NILE_EVENT.LOOT_MULT : 1;
+    var eventMult = E.nileEventActive(NOW()) ? D.NILE_EVENT.LOOT_MULT : 1;
     var gotGold = Math.min(r.loot.gold, carry) * eventMult, gotFood = Math.min(r.loot.food, carry) * eventMult;
     var cap = E.storageCap(state);
     state.res.gold = Math.min(cap, state.res.gold + gotGold);
@@ -1191,10 +1283,11 @@
     }
     if (r.stars > 0) E.track(state, 'wins', 1);
     if (!state.bestStars) state.bestStars = {};
-    if (battle.entry && r.stars > (state.bestStars[battle.entry.id] || 0)) state.bestStars[battle.entry.id] = r.stars;
-    if (battle.entry && battle.entry.kind === 'player' && NET && NET.isReady()) {
-      NET.reportAttack(battle.entry.id, state, r);
+    if (bEntry && r.stars > (state.bestStars[bEntry.id] || 0)) state.bestStars[bEntry.id] = r.stars;
+    if (bEntry && bEntry.kind === 'player' && NET && NET.isReady()) {
+      NET.reportAttack(bEntry.id, state, r);
     }
+    state.pending = null;
     save();
     var stars = '';
     for (var i = 0; i < 3; i++) stars += i < r.stars ? '⭐' : '▫️';
@@ -1203,13 +1296,21 @@
       '<div class="result-line">التدمير: ' + r.pct + '%</div>' +
       '<div class="result-line">الغنيمة: 🪙' + gotGold + ' · 🌾' + gotFood + '</div>' +
       (eventMult > 1 ? '<div class="result-line">⚱️ كنز النيل: الغنيمة مضاعفة!</div>' : '') +
-      summaryHtml(r, battle.sim, carry) +
+      summaryHtml(r, sim, carry) +
       (r.stars === 0 ? '<div class="result-line muted">النجمة الأولى: دمّر ٥٠٪ من المباني</div>' :
        r.stars === 1 ? '<div class="result-line muted">النجمة التانية: اهدم القصر 🏰</div>' :
        r.stars === 2 ? '<div class="result-line muted">النجمة التالتة: دمّر كل حاجة (١٠٠٪)</div>' : '') +
-      '<div class="modal-actions"><button class="btn btn-primary" id="m-back">ارجع للقرية 🏰</button></div>';
+      '<div class="modal-actions"><button class="btn btn-gold" id="m-share">شارك تقرير الغزوة 📤</button><button class="btn btn-primary" id="m-back">ارجع للقرية 🏰</button></div>';
     battle = null;
     openModal(html);
+    $('m-share').addEventListener('click', function () {
+      var txt = (r.stars > 0 ? 'نصر في ممالك النيل! ' : 'غزوة في ممالك النيل. ') + ('⭐'.repeat(r.stars) || '▫️') + '\n' +
+        'التدمير ' + r.pct + '٪ · الغنيمة 🪙' + gotGold + ' 🌾' + gotFood + '\n' +
+        'تعالى حارب معايا: https://nile-kingdoms.github.io';
+      if (navigator.share) navigator.share({ text: txt }).catch(function () {});
+      else if (navigator.clipboard) navigator.clipboard.writeText(txt).then(function () { toast('اتنسخ التقرير، ابعته لصاحبك 📋'); }, function () { window.open('https://wa.me/?text=' + encodeURIComponent(txt)); });
+      else window.open('https://wa.me/?text=' + encodeURIComponent(txt));
+    });
     $('m-back').addEventListener('click', function () {
       closeModal();
       showScreen(tab === 'map' ? 'map' : 'village');
@@ -1249,11 +1350,24 @@
           '<button class="btn btn-small ' + (m.progress >= m.goal ? 'btn-gold' : '') + '" ' + (m.progress >= m.goal ? '' : 'disabled') + '>💎' + m.reward + '</button>');
       var btn = card.querySelector('button');
       if (btn) btn.addEventListener('click', function () {
+        if (btn.disabled) return; btn.disabled = true;
         var r = E.claimMission(state, m.id);
         if (r.ok) { toast('+' + r.reward + ' كوينز 💎'); save(); renderAll(); } else err(r);
       });
       list.appendChild(card);
     });
+    var done = state.missions.items.filter(function (m) { return m.claimed; }).length, tot = state.missions.items.length;
+    var bc = document.createElement('div');
+    bc.className = 'card mission-bonus' + (done === tot ? ' ready' : '');
+    var b = E.allMissionsBonus ? null : null;
+    if (done === tot && !state.missions.bonus) {
+      var r = E.allMissionsBonus(state); if (r.ok) { toast('مكافأة اليوم كله: +' + r.reward + ' كوينز 🎁'); save(); }
+    }
+    bc.innerHTML = '<div class="grow"><b>كمّل مهام النهارده كلها</b><div class="muted">مكافأة إضافية ' + 10 + ' كوينز · أيام متتالية: ' + (state.missionStreak || 0) + '</div></div><span class="pill">' + (state.missions.bonus ? '✅' : done + '/' + tot) + '</span>';
+    list.appendChild(bc);
+    var nx = document.createElement('div'); nx.className = 'muted'; nx.style.cssText = 'text-align:center;margin:8px 0';
+    nx.textContent = 'مهام جديدة كل يوم';
+    list.appendChild(nx);
   }
 
   // ---------- store ----------
@@ -1341,7 +1455,7 @@
     openModal(html);
     if (pv.hunters && !pv.locked) {
       $('m-hunt').addEventListener('click', function () {
-        var r = E.sendHunt(state, b.id, Date.now());
+        var r = E.sendHunt(state, b.id, NOW());
         closeModal();
         if (r.ok) {
           SFX.war();
@@ -1420,7 +1534,7 @@
       var el = $('al-weekly-body');
       if (!el) return;
       var goal = E.weeklyGoal(a.memberCount);
-      var cur = w && w.week === E.weekKey(Date.now());
+      var cur = w && w.week === E.weekKey(NOW());
       var loot = cur ? (w.loot || 0) : 0;
       var claimed = cur && w.claimed && w.claimed[NET.getUid()];
       var done = loot >= goal;
@@ -1450,7 +1564,7 @@
   }
 
   function allianceObjectives() {
-    var wk = state.weekly && state.weekly.key === E.weekKey(Date.now()) ? state.weekly : { hunts: 0, wins: 0, loot: 0 };
+    var wk = state.weekly && state.weekly.key === E.weekKey(NOW()) ? state.weekly : { hunts: 0, wins: 0, loot: 0 };
     var obj = [
       { t: 'اصطد ٥ وحوش هذا الأسبوع', v: wk.hunts, g: 5 },
       { t: 'اكسب ٣ غزوات', v: wk.wins, g: 3 },
@@ -1687,7 +1801,7 @@
     if (tab === 'army') renderArmy();
     if (tab === 'map') updateWorld();
   }, 1000);
-  setInterval(save, 10000);
+  setInterval(function () { save(); if (NET && NET.hasConflict && NET.hasConflict() && !setInterval._c) { setInterval._c = 1; toast('فيه نسخة أحدث من قريتك على السحابة، افتح اللعبة على الجهاز الأحدث'); } }, 10000);
 
   // ---------- online boot ----------
   function restoreCloudIfNeeded() {
@@ -1698,7 +1812,7 @@
       if (v && v.name) {
         state = E.migrate(v);
         state.cloudUid = uidNow;
-        state.lastTick = Date.now();
+        state.lastTick = NOW();
         E.tick(state);
         save();
         showScreen('village');
@@ -1745,7 +1859,7 @@
   // ---------- boot ----------
   function checkStreak() {
     if (!state) return;
-    var info = E.streakInfo(state, Date.now());
+    var info = E.streakInfo(state, NOW());
     if (!info.claimable) return;
     var r = info.reward;
     var parts = [];
@@ -1758,7 +1872,7 @@
       '<div class="modal-actions"><button class="btn btn-gold" id="m-streak">خد الهدية 🎁</button></div>';
     openModal(html);
     $('m-streak').addEventListener('click', function () {
-      E.claimStreak(state, Date.now());
+      E.claimStreak(state, NOW());
       SFX.win(); save(); renderAll(); closeModal();
       toast('بركة النيل وصلت! 🎁');
     });
@@ -1784,6 +1898,7 @@
     }
     if (load() && state && state.name) {
       E.tick(state);
+      if (state.pending) { var pd = state.pending; setTimeout(function () { endBattle({ sent: pd.sent, result: pd.result }, pd.entry); }, 600); }
       showScreen('village');
       switchTab('village');
       netBoot();

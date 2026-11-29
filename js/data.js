@@ -180,6 +180,7 @@
     { id: 'train', text: 'درّب ٣ جنود', reward: { food: 150 } },
     { id: 'raid', text: 'اغزُ أول مملكة من الخريطة', reward: { gold: 200 } },
     { id: 'star', text: 'اكسب نجمة على الأقل في غزوة', reward: { coins: 5 } },
+    { id: 'hunt', text: 'اصطد أول وحش من خريطة الصحراء', reward: { gold: 250, coins: 5 } },
     { id: 'palace2', text: 'طوّر القصر للمستوى ٢', reward: { gold: 500, food: 500 } }
   ];
 

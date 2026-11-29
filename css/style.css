@@ -537,3 +537,62 @@ i[data-icon] svg, .res-ic svg { width: 100%; height: 100%; display: block; }
 .gb-sub { font-size: 12px; color: #6b5a3a; }
 #goal-bar .btn { width: auto; flex: none; padding: 6px 14px; }
 .al-obj { margin-top: 8px; }
+
+/* v1.27: redrawn worker */
+.wu-fig { width: 46px !important; }
+.wm-unit .wu-fig svg { animation: none !important; overflow: visible; }
+.wm-unit.walking .wu-fig svg { animation: wbob .36s ease-in-out infinite !important; }
+.w-leg1, .w-leg2 { transform-origin: 24px 44px; } .w-leg2 { transform-origin: 30px 44px; }
+.wm-unit.walking .w-leg1 { animation: wleg .36s ease-in-out infinite alternate; }
+.wm-unit.walking .w-leg2 { animation: wleg .36s ease-in-out infinite alternate-reverse; }
+.w-arm { transform-origin: 38px 26px; } .w-arm0 { transform-origin: 13px 26px; }
+.wm-unit.walking .w-arm { animation: warm .36s ease-in-out infinite alternate-reverse; }
+.wm-unit.walking .w-arm0 { animation: warm .36s ease-in-out infinite alternate; }
+.wm-unit.mining .w-arm { animation: wdig .55s ease-in infinite; }
+.wm-unit.mining .w-body { animation: wlean .55s ease-in infinite; transform-origin: 26px 44px; }
+@keyframes wbob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-2.5px); } }
+@keyframes wleg { from { transform: rotate(-22deg); } to { transform: rotate(22deg); } }
+@keyframes warm { from { transform: rotate(-18deg); } to { transform: rotate(18deg); } }
+@keyframes wdig { 0% { transform: rotate(-50deg); } 55% { transform: rotate(35deg); } 70% { transform: rotate(28deg); } 100% { transform: rotate(-50deg); } }
+@keyframes wlean { 0%,100% { transform: rotate(-2deg); } 55% { transform: rotate(5deg); } }
+
+/* v1.27 step 5: village feels alive */
+.bld { overflow: visible; }
+.bld .b-lvl { position: absolute; right: -3px; bottom: -3px; min-width: 20px; height: 20px; border-radius: 50% 50% 50% 8px; background: linear-gradient(180deg,#f7d56a,#c8921a); border: 2px solid #fff6dc; color: #3a2a00; font-size: 11px; font-weight: 900; display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 4px rgba(0,0,0,.4); z-index: 3; pointer-events: none; }
+.bld .b-lvl.l3 { background: linear-gradient(180deg,#7fe0ff,#2a8fc4); color: #fff; } .bld .b-lvl.l4 { background: linear-gradient(180deg,#ff9a8a,#c0392b); color: #fff; }
+.bld.lv2 .b-img { filter: drop-shadow(0 3px 3px rgba(0,0,0,.35)) saturate(1.08); }
+.bld.lv3 .b-img { filter: drop-shadow(0 3px 3px rgba(0,0,0,.35)) saturate(1.15) contrast(1.05); }
+.bld.lv4 .b-img { filter: drop-shadow(0 0 6px rgba(255,210,70,.9)) saturate(1.2) contrast(1.08); }
+.bld.lv4.has-art::before { content: ""; position: absolute; inset: -4%; border-radius: 50%; background: radial-gradient(closest-side, rgba(255,215,90,.35), rgba(255,215,90,0)); animation: tapring 2.4s ease-in-out infinite; pointer-events: none; }
+.bld.working { opacity: 1; border-style: none; }
+.bld.working .b-img { filter: grayscale(.35) brightness(.9) drop-shadow(0 3px 3px rgba(0,0,0,.35)); }
+.b-scaf { position: absolute; inset: 6% 8% 10%; pointer-events: none; border: 2px solid rgba(120,80,30,.85); background: repeating-linear-gradient(45deg, rgba(150,100,40,.55) 0 2px, transparent 2px 9px), repeating-linear-gradient(-45deg, rgba(150,100,40,.55) 0 2px, transparent 2px 9px); border-radius: 4px; z-index: 2; }
+.b-hammer { position: absolute; left: 50%; top: 40%; width: 34%; min-width: 26px; transform: translate(-50%,-30%); z-index: 4; pointer-events: none; }
+.b-hammer .wu-fig { width: 100% !important; display: block; margin: 0; }
+.b-hammer svg { display: block; width: 100%; }
+.b-dust { position: absolute; left: 50%; bottom: 14%; z-index: 4; pointer-events: none; }
+.b-dust i { position: absolute; width: 9px; height: 9px; border-radius: 50%; background: rgba(235,215,170,.8); animation: dust 1.3s ease-out infinite; }
+.b-dust i:nth-child(2) { animation-delay: .4s; left: 10px; } .b-dust i:nth-child(3) { animation-delay: .8s; left: -10px; }
+@keyframes dust { 0% { transform: translate(0,0) scale(.4); opacity: .9; } 100% { transform: translate(var(--dx,6px),-18px) scale(1.5); opacity: 0; } }
+.b-prog { position: absolute; left: 6%; right: 6%; bottom: 14px; height: 6px; background: rgba(0,0,0,.5); border-radius: 3px; border: 1px solid #fff; overflow: hidden; z-index: 5; }
+.b-prog > div { height: 100%; background: linear-gradient(90deg,#f7d56a,#22c55e); transition: width 1s linear; }
+.bld .b-timer { z-index: 5; border-radius: 0 0 6px 6px; }
+.b-smoke { position: absolute; width: 10px; height: 10px; z-index: 3; pointer-events: none; }
+.b-smoke i { position: absolute; left: 0; bottom: 0; width: 8px; height: 8px; border-radius: 50%; background: rgba(240,240,240,.75); animation: smoke 3s ease-out infinite; }
+.b-smoke i:nth-child(2) { animation-delay: 1s; } .b-smoke i:nth-child(3) { animation-delay: 2s; }
+@keyframes smoke { 0% { transform: translate(0,0) scale(.5); opacity: .8; } 100% { transform: translate(10px,-30px) scale(2.2); opacity: 0; } }
+.v-life { position: absolute; inset: 0; pointer-events: none; z-index: 2; overflow: hidden; border-radius: 10px; }
+.v-walker { position: absolute; left: 0; width: 7%; min-width: 22px; animation: vwalk 26s linear infinite alternate; }
+.v-walker .wu-fig { width: 100% !important; margin: 0; }
+.v-walker svg { display: block; width: 100%; }
+@keyframes vwalk { 0% { left: var(--a); transform: scaleX(1); } 49.9% { left: var(--b); transform: scaleX(1); } 50% { left: var(--b); transform: scaleX(-1); } 100% { left: var(--a); transform: scaleX(-1); } }
+.v-u { position: static !important; transform: none !important; left:auto !important; top:auto !important; width: 100% !important; height:auto !important; }
+
+/* step 6: mobile RTL polish */
+.modal-actions .btn, .btn { min-height: 44px; }
+.modal-actions { display: flex; flex-direction: column; gap: 8px; }
+.mission-bonus.ready { border: 2px solid var(--gold); background: linear-gradient(135deg,#fff4cf,#ffe08a); }
+.mission-bonus { margin-top: 8px; }
+#modal { max-height: 88vh !important; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+html, body { overscroll-behavior: none; } body { padding-bottom: env(safe-area-inset-bottom); }
+.result-line, .sm-row { direction: rtl; text-align: right; }
