@@ -435,7 +435,7 @@
   var WORLD_W = 2400, WORLD_H = 1800;
   var wm = { s: 0.8, tx: 0, ty: 0, ready: false, items: {}, friends: {}, key: '', raf: 0, pts: new Map(), moved: false, lastDist: 0, terrain: false };
   var friendList = [];
-  var BEAST_PX = { scorpion: 26, hyena: 32, cobra: 30, crocodile: 40 };
+  var BEAST_PX = { scorpion: 20, hyena: 26, cobra: 24, crocodile: 32 };
 
   function hashStr(str) {
     var h = 2166136261;
@@ -632,7 +632,7 @@
       var cfg = D.BEASTS[b.type];
       addItem(b.id, 'beast', b.x, b.y, '<div class="bw"><img src="assets/beast-' + b.type + '.png" style="width:' + BEAST_PX[b.type] + 'px" alt=""></div><span class="beast-name">' + cfg.name + '</span><span class="beast-timer hidden"></span><span class="wm-hunting hidden">' + ICONS.swords + '</span>',
         function () { if (b.deadUntil <= Date.now()) huntModal(b); else toast('الوحش ده اتصاد، هيرجع بعد ' + fmtTime(b.deadUntil - Date.now())); });
-      var bi = wm.items[b.id]; bi.beast = b; bi.hx = b.x; bi.hy = b.y; bi.cx = b.x; bi.cy = b.y; bi.tx = b.x; bi.ty = b.y; bi.wait = Math.random() * 4; bi.sp = 22 + Math.random() * 20; bi.flip = 1;
+      var bi = wm.items[b.id]; bi.beast = b; bi.hx = b.x; bi.hy = b.y; bi.cx = b.x; bi.cy = b.y; bi.tx = b.x; bi.ty = b.y; bi.wait = Math.random() * 1.5; bi.sp = 34 + Math.random() * 26; bi.flip = 1;
     });
     (state.desert.chests || []).forEach(function (ch) {
       addItem(ch.id, 'chest', ch.x, ch.y, '<div class="wm-chest">' + ICONS.chest + '</div>',
@@ -649,7 +649,8 @@
     E.genNodes(state);
     state.nodes.list.forEach(function (n) {
       var ic = n.type === 'tree' ? 'tree' : n.type === 'stone' ? 'rock' : 'orevein';
-      addItem(n.id, 'node', n.x, n.y, '<div class="wm-nd nd-' + n.type + '">' + ICONS[ic] + '</div><span class="nd-tag">' + D.NODE_TYPES[n.type].name + '</span>', function () { sendUnitToNode(n); });
+      var tv = n.type === 'tree' ? treeVar(n.id) : 0, nsvg = n.type === 'tree' ? TREE_SVGS[tv] : ICONS[ic];
+      addItem(n.id, 'node', n.x, n.y, '<div class="wm-nd nd-' + n.type + '"' + (n.type === 'tree' ? ' style="width:' + TREE_W[tv] + 'px"' : '') + '>' + nsvg + '</div><span class="nd-tag">' + D.NODE_TYPES[n.type].name + '</span>', function () { sendUnitToNode(n); });
       wm.items[n.id].node = n;
     });
     // my worker unit
@@ -719,6 +720,22 @@
     }
   }
 
+
+  var TREE_SVGS = [
+    // tall palm
+    '<svg viewBox="0 0 60 120" aria-hidden="true"><path d="M28 118 Q33 70 30 36 L35 36 Q38 72 36 118Z" fill="#8a5a2b" stroke="#4a2c0e" stroke-width="1.5"/><path d="M31 34 Q8 22 2 38 Q18 28 31 38Z M33 34 Q56 20 59 36 Q44 28 33 38Z M32 33 Q20 6 6 8 Q22 12 32 34Z M33 33 Q46 6 58 10 Q44 14 34 34Z M32 32 Q30 2 32 0 Q36 8 33 33Z" fill="#2f9e4f" stroke="#1b6a33" stroke-width="1.4"/><circle cx="31" cy="38" r="3" fill="#a06a2c"/><circle cx="36" cy="40" r="2.6" fill="#a06a2c"/></svg>',
+    // short palm
+    '<svg viewBox="0 0 70 80" aria-hidden="true"><path d="M30 78 Q36 56 33 38 L38 38 Q41 56 40 78Z" fill="#9a6a35" stroke="#4a2c0e" stroke-width="1.5"/><path d="M34 38 Q8 26 2 44 Q20 32 34 42Z M37 38 Q64 24 68 42 Q50 32 37 42Z M35 37 Q22 8 6 12 Q26 14 35 38Z M37 37 Q50 8 66 14 Q46 16 37 38Z M36 36 Q34 6 38 4 Q41 14 37 37Z" fill="#3cb55e" stroke="#1b6a33" stroke-width="1.4"/><circle cx="36" cy="42" r="3" fill="#b07a38"/></svg>',
+    // acacia
+    '<svg viewBox="0 0 90 80" aria-hidden="true"><path d="M43 78 L44 44 Q30 34 16 36 M44 44 Q56 32 76 34 M44 50 L50 40" stroke="#6b4420" stroke-width="5" fill="none" stroke-linecap="round"/><ellipse cx="22" cy="30" rx="22" ry="11" fill="#7bb342" stroke="#4d7a22" stroke-width="2"/><ellipse cx="66" cy="28" rx="22" ry="10" fill="#6aa336" stroke="#4d7a22" stroke-width="2"/><ellipse cx="44" cy="20" rx="24" ry="11" fill="#8cc152" stroke="#4d7a22" stroke-width="2"/></svg>',
+    // sycamore (round, lush)
+    '<svg viewBox="0 0 80 90" aria-hidden="true"><rect x="35" y="48" width="10" height="40" rx="3" fill="#7a4a1d" stroke="#46280c" stroke-width="1.6"/><circle cx="40" cy="30" r="26" fill="#2f9e4f" stroke="#1b6a33" stroke-width="2"/><circle cx="20" cy="46" r="15" fill="#3cb55e" stroke="#1b6a33" stroke-width="2"/><circle cx="60" cy="46" r="16" fill="#34a855" stroke="#1b6a33" stroke-width="2"/><circle cx="32" cy="20" r="7" fill="#7fe09a" opacity=".55"/></svg>',
+    // tamarisk / cypress (tall narrow)
+    '<svg viewBox="0 0 40 100" aria-hidden="true"><rect x="18" y="80" width="5" height="18" fill="#7a4a1d"/><path d="M20 2 Q36 30 33 60 Q31 84 20 84 Q9 84 7 60 Q4 30 20 2Z" fill="#2c8a4a" stroke="#1b6a33" stroke-width="2"/><path d="M20 14 Q28 36 24 70" stroke="#58c47a" stroke-width="3" fill="none" opacity=".6"/></svg>'
+  ];
+  var TREE_W = [46, 56, 78, 70, 36];
+  function treeVar(id) { var h = 0; for (var i = 0; i < id.length; i++) h = (h * 31 + id.charCodeAt(i)) >>> 0; return h % TREE_SVGS.length; }
+
   // monsters walk around their home spot
   var lastWalk = 0;
   function walkLoop(ts) {
@@ -739,11 +756,11 @@
         else {
           var dx = it.tx - it.cx, dy = it.ty - it.cy, d = Math.sqrt(dx * dx + dy * dy);
           if (d < 3) {
-            var an = Math.random() * 6.283, r = 30 + Math.random() * 120;
+            var an = Math.random() * 6.283, r = 40 + Math.random() * 150;
             it.tx = Math.max(60, Math.min(WORLD_W - 60, it.hx + Math.cos(an) * r));
             it.ty = Math.max(60, Math.min(WORLD_H - 60, it.hy + Math.sin(an) * r * .7));
             if (it.beast.type === 'crocodile') it.tx = Math.max(1450, it.tx);
-            it.wait = 0.5 + Math.random() * 3.5;
+            it.wait = 0.3 + Math.random() * 1.6;
           } else {
             var st = Math.min(d, it.sp * dt);
             it.cx += dx / d * st; it.cy += dy / d * st; moving = true;
