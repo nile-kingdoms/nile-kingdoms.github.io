@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <title>ممالك النيل - ابنِ قريتك واحكم الخريطة</title>
-<link rel="stylesheet" href="css/style.css?v=1.22">
+<link rel="stylesheet" href="css/style.css?v=1.23">
 </head>
 <body>
 <div id="app">
@@ -25,9 +25,9 @@
 
   <!-- الهيدر -->
   <header id="hud" class="hidden">
-    <div class="res"><span class="res-ic">🪙</span><span id="res-gold">0</span></div>
-    <div class="res"><span class="res-ic">🌾</span><span id="res-food">0</span></div>
-    <div class="res coins" id="btn-store"><span class="res-ic">💎</span><span id="res-coins">0</span><span class="plus">+</span></div>
+    <div class="res"><span class="res-ic" data-icon="coin"></span><span id="res-gold">0</span></div>
+    <div class="res"><span class="res-ic" data-icon="food"></span><span id="res-food">0</span></div>
+    <div class="res coins" id="btn-store"><span class="res-ic" data-icon="gem"></span><span id="res-coins">0</span><span class="plus">+</span></div>
   </header>
   <div class="frieze hidden" id="hud-frieze"></div>
 
@@ -56,14 +56,14 @@
     </div>
     <div id="desert-hunts" class="hidden"></div>
     <div id="wm-ctrl">
-      <button class="wm-btn" id="wm-zin" aria-label="تكبير">＋</button>
-      <button class="wm-btn" id="wm-zout" aria-label="تصغير">－</button>
-      <button class="wm-btn" id="wm-me" aria-label="قلعتي">🎯</button>
-      <button class="wm-btn" id="wm-fr" aria-label="أصدقائي">👥</button>
-      <button class="wm-btn" id="wm-lb" aria-label="عرش الممالك">🏆</button>
+      <button class="wm-btn" id="wm-zin" aria-label="تكبير"><i data-icon="plus"></i></button>
+      <button class="wm-btn" id="wm-zout" aria-label="تصغير"><i data-icon="minus"></i></button>
+      <button class="wm-btn" id="wm-me" aria-label="قلعتي"><i data-icon="target"></i></button>
+      <button class="wm-btn" id="wm-fr" aria-label="أصدقائي"><i data-icon="friends"></i></button>
+      <button class="wm-btn" id="wm-lb" aria-label="عرش الممالك"><i data-icon="trophy"></i></button>
     </div>
     <canvas id="wm-mini" width="120" height="90"></canvas>
-    <div id="wm-legend"><span>👑 أنت</span><span class="g">● صديق</span><span class="b">● لاعب</span><span class="k">● ذكاء اصطناعي</span></div>
+    <div id="wm-legend"><span class="y">● أنت</span><span class="g">● صديق</span><span class="b">● لاعب</span><span class="k">● ذكاء اصطناعي</span></div>
   </main>
 
   <!-- المهام -->
@@ -117,13 +117,23 @@
 
   <!-- التنقل -->
   <nav id="tabbar" class="hidden">
-    <button class="tab" data-tab="village">🏰<span>القرية</span></button>
-    <button class="tab" data-tab="army">⚔️<span>الجيش</span></button>
-    <button class="tab" data-tab="map">🗺️<span>الخريطة</span></button>
-    <button class="tab" data-tab="missions">📜<span>المهام</span></button>
-    <button class="tab" data-tab="alliance">🛡️<span>التحالف</span></button>
-    <button class="tab" data-tab="friends">👥<span>الأصدقاء</span></button>
+    <button class="tab" data-tab="village"><i data-icon="village"></i><span>القرية</span></button>
+    <button class="tab" data-tab="army"><i data-icon="army"></i><span>الجيش</span></button>
+    <button class="tab" data-tab="map"><i data-icon="map"></i><span>الخريطة</span></button>
+    <button class="tab" id="tab-menu"><i data-icon="menu"></i><span>المزيد</span></button>
   </nav>
+  <div id="menu-sheet" class="hidden">
+    <div id="menu-panel">
+      <div class="menu-grip"></div>
+      <div class="menu-grid">
+        <button class="menu-item" data-go="missions"><i data-icon="missions"></i><span>المهام</span></button>
+        <button class="menu-item" data-go="alliance"><i data-icon="alliance"></i><span>التحالف</span></button>
+        <button class="menu-item" data-go="friends"><i data-icon="friends"></i><span>الأصدقاء</span></button>
+        <button class="menu-item" data-go="board"><i data-icon="trophy"></i><span>عرش الممالك</span></button>
+        <button class="menu-item" data-go="store"><i data-icon="gem"></i><span>المتجر</span></button>
+      </div>
+    </div>
+  </div>
 
   <!-- المعركة -->
   <div id="screen-battle" class="screen hidden">
@@ -147,12 +157,12 @@
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
-<script src="js/data.js?v=1.22"></script>
-<script src="js/engine.js?v=1.22"></script>
-<script src="js/battle.js?v=1.22"></script>
-<script src="js/ai.js?v=1.22"></script>
-<script src="js/net.js?v=1.22"></script>
-<script src="js/sfx.js?v=1.22"></script>
-<script src="js/app.js?v=1.22"></script>
+<script src="js/data.js?v=1.23"></script>
+<script src="js/engine.js?v=1.23"></script>
+<script src="js/battle.js?v=1.23"></script>
+<script src="js/ai.js?v=1.23"></script>
+<script src="js/net.js?v=1.23"></script>
+<script src="js/sfx.js?v=1.23"></script>
+<script src="js/app.js?v=1.23"></script>
 </body>
 </html>

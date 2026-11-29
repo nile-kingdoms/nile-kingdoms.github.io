@@ -374,3 +374,42 @@ h3::before { content: '☥ '; color: var(--ph-gold); }
 #wm-legend { position: absolute; left: 10px; bottom: 112px; z-index: 8; display: flex; gap: 8px; font-size: 11px; font-weight: 700; background: rgba(255,250,235,.9); border-radius: 8px; padding: 3px 8px; }
 #wm-legend .g { color: #15803d; } #wm-legend .b { color: #1d4ed8; } #wm-legend .k { color: #5b4b3a; }
 #screen-map #desert-hunts { position: absolute; top: 8px; left: 8px; right: 8px; z-index: 8; display: flex; flex-wrap: wrap; gap: 6px; pointer-events: none; }
+
+/* v1.23: SVG icons, new bottom bar, small walking monsters, bigger castles */
+i[data-icon] { display: inline-flex; width: 26px; height: 26px; font-style: normal; }
+i[data-icon] svg, .res-ic svg { width: 100%; height: 100%; display: block; }
+.res-ic { display: inline-flex; width: 22px; height: 22px; vertical-align: middle; }
+#tabbar { background: linear-gradient(#1d3a63, #142a49); border-top: 3px solid var(--ph-gold, #d4a017); padding: 6px 10px calc(6px + env(safe-area-inset-bottom)); gap: 6px; }
+.tab { color: #cfd9e8; font-size: 12px; gap: 3px; padding: 6px 0; min-height: 52px; border-radius: 14px; transition: background .15s; }
+.tab span { font-size: 11px; }
+.tab.active { background: rgba(212,160,23,.22); color: #ffd769; }
+.tab.active i[data-icon] svg { stroke-width: 2.3; }
+#menu-sheet { position: fixed; inset: 0; z-index: 40; background: rgba(10,20,40,.45); display: flex; align-items: flex-end; }
+#menu-sheet.hidden { display: none; }
+#menu-panel { width: 100%; background: #fdf6e3; border-radius: 22px 22px 0 0; border-top: 3px solid var(--ph-gold, #d4a017); padding: 10px 16px calc(84px + env(safe-area-inset-bottom)); box-shadow: 0 -8px 24px rgba(0,0,0,.3); animation: menuup .18s ease-out; }
+@keyframes menuup { from { transform: translateY(40px); opacity: 0; } to { transform: none; opacity: 1; } }
+.menu-grip { width: 44px; height: 5px; border-radius: 3px; background: #d9c9a0; margin: 0 auto 14px; }
+.menu-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.menu-item { display: flex; flex-direction: column; align-items: center; gap: 8px; border: 2px solid #ead9aa; background: #fff; border-radius: 16px; padding: 14px 4px; font-family: inherit; font-size: 13px; font-weight: 700; color: #1d3a63; cursor: pointer; }
+.menu-item i[data-icon] { width: 34px; height: 34px; color: #1d3a63; }
+.menu-item:active { background: #fbeecb; }
+.wm-btn i[data-icon] { width: 24px; height: 24px; color: #1d3a63; }
+.wm-btn { display: flex; align-items: center; justify-content: center; padding: 0; }
+#wm-legend .y { color: #b8860b; }
+/* castles bigger, monsters small */
+.wm-beast .bw { display: block; line-height: 0; }
+.wm-beast .bw img { display: block; filter: drop-shadow(0 2px 2px rgba(0,0,0,.4)); }
+.wm-beast.walking .bw img { animation: wmwalk .45s ease-in-out infinite; }
+@keyframes wmwalk { 0%,100% { transform: translateY(0) rotate(-4deg); } 50% { transform: translateY(-3px) rotate(4deg); } }
+.beast-name { font-size: 10px !important; padding: 1px 5px !important; }
+.beast-timer { font-size: 10px !important; }
+.wm-hunting { width: 20px; height: 20px; animation: wmbob .6s infinite; }
+.wm-hunting svg { width: 100%; height: 100%; }
+.wm-chest { width: 30px; }
+.wm-chest svg { width: 100%; display: block; }
+.wm-barge { width: 64px; }
+.wm-barge svg { width: 100%; display: block; }
+.wm-badge.sh { width: 20px; height: 22px; padding: 0; background: none; }
+.wm-badge.sh svg { width: 100%; height: 100%; display: block; }
+.wm-name { font-size: 13px; }
+#wm-world.far .wm-beast .beast-name { display: none; }

@@ -11,6 +11,34 @@
   var placing = null; // building type being placed
   var battle = null;  // active battle replay
 
+  // ---------- SVG icons (no emoji fonts needed) ----------
+  var IC = function (p, vb) { return '<svg viewBox="' + (vb || '0 0 24 24') + '" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + p + '</svg>'; };
+  var ICONS = {
+    village: IC('<path d="M3 21V11l3-2 2 1.5L12 7l4 3.5L18 9l3 2v10z"/><path d="M10 21v-5a2 2 0 014 0v5"/><path d="M12 7V3m0 0l3 1.2L12 5.4"/>'),
+    army: IC('<path d="M4 4l11 11M20 4L9 15"/><path d="M13 17l4 4M11 17l-4 4M15 13l2 2M9 13l-2 2" /><path d="M3 21l2-2M21 21l-2-2"/>'),
+    map: IC('<path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14m6-12v14"/>'),
+    menu: IC('<circle cx="5" cy="12" r="1.8" fill="currentColor"/><circle cx="12" cy="12" r="1.8" fill="currentColor"/><circle cx="19" cy="12" r="1.8" fill="currentColor"/>'),
+    missions: IC('<path d="M7 3h10a2 2 0 012 2v14a2 2 0 01-2 2H7a2 2 0 01-2-2V5a2 2 0 012-2z"/><path d="M9 8h6M9 12h6M9 16h3"/>'),
+    alliance: IC('<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>'),
+    friends: IC('<circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M16.5 14.2c2.6.3 4.5 2.4 4.5 5"/>'),
+    trophy: IC('<path d="M8 4h8v6a4 4 0 01-8 0z"/><path d="M8 6H4v1a4 4 0 004 4m8-5h4v1a4 4 0 01-4 4"/><path d="M12 14v4m-4 3h8m-6-3h4"/>'),
+    gem: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12l4 6-10 12L2 9z" fill="#4fc3f7" stroke="#0b6a96" stroke-width="1.4" stroke-linejoin="round"/><path d="M2 9h20M9 3l-2 6 5 12 5-12-2-6" fill="none" stroke="#0b6a96" stroke-width="1.1" stroke-linejoin="round"/></svg>',
+    coin: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="#f5c542" stroke="#a9780a" stroke-width="1.6"/><circle cx="12" cy="12" r="6.2" fill="none" stroke="#a9780a" stroke-width="1.2"/><path d="M12 7.5v9M9.6 9.6c0-1 1-1.6 2.4-1.6s2.4.7 2.4 1.6-1 1.5-2.4 1.8-2.4.9-2.4 1.9 1 1.7 2.4 1.7 2.4-.7 2.4-1.7" fill="none" stroke="#a9780a" stroke-width="1.2" stroke-linecap="round"/></svg>',
+    food: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22V9" stroke="#8a6a1a" stroke-width="1.8" stroke-linecap="round"/><g fill="#e0b13a" stroke="#8a6a1a" stroke-width="1.1"><ellipse cx="12" cy="5" rx="2" ry="3.2"/><ellipse cx="8" cy="9" rx="2" ry="3.2" transform="rotate(-35 8 9)"/><ellipse cx="16" cy="9" rx="2" ry="3.2" transform="rotate(35 16 9)"/><ellipse cx="8.6" cy="14" rx="2" ry="3.2" transform="rotate(-35 8.6 14)"/><ellipse cx="15.4" cy="14" rx="2" ry="3.2" transform="rotate(35 15.4 14)"/></g></svg>',
+    plus: IC('<path d="M12 5v14M5 12h14"/>'),
+    minus: IC('<path d="M5 12h14"/>'),
+    target: IC('<circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="2.2" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/>'),
+    shield: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l8 3v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V5z" fill="#64748b" stroke="#fff" stroke-width="1.6"/></svg>',
+    swords: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l9 9M20 4l-9 9M6 17l-2 2M18 17l2 2M9 14l-3 3M15 14l3 3" stroke="#c0392b" stroke-width="2.2" stroke-linecap="round"/></svg>',
+    chest: '<svg viewBox="0 0 32 28" aria-hidden="true"><path d="M3 12a13 8 0 0126 0v12H3z" fill="#b8742a" stroke="#5a3510" stroke-width="2" stroke-linejoin="round"/><path d="M3 14h26" stroke="#5a3510" stroke-width="2"/><rect x="13" y="12" width="6" height="7" rx="1.2" fill="#f5c542" stroke="#5a3510" stroke-width="1.5"/></svg>',
+    boat: '<svg viewBox="0 0 48 44" aria-hidden="true"><path d="M24 4v28" stroke="#5a3510" stroke-width="2.4"/><path d="M26 6c10 4 14 13 16 22H26z" fill="#fff8e1" stroke="#8a6a1a" stroke-width="1.8" stroke-linejoin="round"/><path d="M22 10C14 14 10 22 8 30h14z" fill="#f3e0a8" stroke="#8a6a1a" stroke-width="1.8" stroke-linejoin="round"/><path d="M4 32h40l-6 9H10z" fill="#8a4b14" stroke="#4a2808" stroke-width="2" stroke-linejoin="round"/><circle cx="24" cy="36" r="2.6" fill="#f5c542"/></svg>'
+  };
+  function renderIcons(root) {
+    (root || document).querySelectorAll('[data-icon]').forEach(function (el) {
+      if (ICONS[el.dataset.icon] && !el.firstChild) el.innerHTML = ICONS[el.dataset.icon];
+    });
+  }
+
   // ---------- helpers ----------
   function fmt(n) { n = Math.floor(n); return n >= 1000 ? (n / 1000).toFixed(1).replace('.0', '') + 'k' : '' + n; }
   function fmtTime(ms) {
@@ -393,6 +421,7 @@
   var WORLD_W = 2400, WORLD_H = 1800;
   var wm = { s: 0.8, tx: 0, ty: 0, ready: false, items: {}, friends: {}, key: '', raf: 0, pts: new Map(), moved: false, lastDist: 0, terrain: false };
   var friendList = [];
+  var BEAST_PX = { scorpion: 26, hyena: 32, cobra: 30, crocodile: 40 };
 
   function hashStr(str) {
     var h = 2166136261;
@@ -453,22 +482,30 @@
       river(112, '#9fd3d8', 0);
       river(86, '#4aa3c7', 0);
       river(30, 'rgba(255,255,255,.28)', 0);
-      // oases + palms + ruins
-      var marks = ['🌴', '🌴', '🌵', '🪨', '🏛️', '🌿'];
-      c.textAlign = 'center'; c.textBaseline = 'middle';
+      // oases + palms + ruins (drawn shapes, no emoji fonts)
+      function palm(px, py, sc) {
+        c.strokeStyle = '#7a5226'; c.lineWidth = 4 * sc; c.beginPath(); c.moveTo(px, py + 22 * sc); c.quadraticCurveTo(px + 4 * sc, py + 8 * sc, px, py - 6 * sc); c.stroke();
+        c.fillStyle = '#2f8f4e'; c.strokeStyle = '#1f6a38'; c.lineWidth = 1;
+        for (var l = 0; l < 6; l++) { var an = l * Math.PI / 3 + .3; c.beginPath(); c.moveTo(px, py - 6 * sc); c.quadraticCurveTo(px + Math.cos(an) * 14 * sc, py - 6 * sc + Math.sin(an) * 8 * sc - 8 * sc, px + Math.cos(an) * 24 * sc, py - 6 * sc + Math.sin(an) * 14 * sc); c.quadraticCurveTo(px + Math.cos(an) * 12 * sc, py - 6 * sc + Math.sin(an) * 7 * sc, px, py - 6 * sc); c.fill(); }
+      }
+      function rock(px, py, sc) { c.fillStyle = '#9b8a74'; c.strokeStyle = '#6f6050'; c.lineWidth = 1.5; c.beginPath(); c.moveTo(px - 12 * sc, py + 8 * sc); c.lineTo(px - 7 * sc, py - 6 * sc); c.lineTo(px + 4 * sc, py - 9 * sc); c.lineTo(px + 13 * sc, py + 8 * sc); c.closePath(); c.fill(); c.stroke(); }
+      function cactus(px, py, sc) { c.strokeStyle = '#3f9a57'; c.lineWidth = 6 * sc; c.lineCap = 'round'; c.beginPath(); c.moveTo(px, py + 16 * sc); c.lineTo(px, py - 12 * sc); c.moveTo(px, py + 2 * sc); c.lineTo(px - 9 * sc, py + 2 * sc); c.lineTo(px - 9 * sc, py - 6 * sc); c.moveTo(px, py - 2 * sc); c.lineTo(px + 9 * sc, py - 2 * sc); c.lineTo(px + 9 * sc, py - 9 * sc); c.stroke(); }
+      function pillar(px, py, sc) { c.fillStyle = '#d8c398'; c.strokeStyle = '#8c7646'; c.lineWidth = 1.5; c.fillRect(px - 6 * sc, py - 14 * sc, 12 * sc, 28 * sc); c.strokeRect(px - 6 * sc, py - 14 * sc, 12 * sc, 28 * sc); c.fillRect(px - 9 * sc, py - 17 * sc, 18 * sc, 5 * sc); }
+      function pyramid(px, py, w) { c.fillStyle = '#e3c27a'; c.strokeStyle = '#8c6a2a'; c.lineWidth = 3; c.beginPath(); c.moveTo(px - w, py + w * .6); c.lineTo(px, py - w * .7); c.lineTo(px + w, py + w * .6); c.closePath(); c.fill(); c.stroke(); c.fillStyle = 'rgba(120,80,20,.35)'; c.beginPath(); c.moveTo(px, py - w * .7); c.lineTo(px + w, py + w * .6); c.lineTo(px + w * .1, py + w * .6); c.closePath(); c.fill(); }
       for (i = 0; i < 6; i++) {
         x = 150 + rnd() * (WORLD_W - 300); y = 150 + rnd() * (WORLD_H - 300);
         c.fillStyle = 'rgba(90,160,110,.55)'; c.beginPath(); c.ellipse(x, y, 90, 60, 0, 0, 7); c.fill();
         c.fillStyle = '#6fc1d4'; c.beginPath(); c.ellipse(x, y, 42, 26, 0, 0, 7); c.fill();
-        c.font = '34px sans-serif'; c.fillText('🌴', x - 55, y - 20); c.fillText('🌴', x + 52, y - 12); c.fillText('🌿', x + 20, y + 40);
+        palm(x - 55, y - 12, 1.3); palm(x + 52, y - 6, 1.2); palm(x + 5, y - 38, 1.1);
       }
       for (i = 0; i < 90; i++) {
-        c.font = (20 + rnd() * 18) + 'px sans-serif';
-        c.fillText(marks[Math.floor(rnd() * marks.length)], rnd() * WORLD_W, rnd() * WORLD_H);
+        x = rnd() * WORLD_W; y = rnd() * WORLD_H; var kind = Math.floor(rnd() * 5), sc = .6 + rnd() * .6;
+        if (kind < 2) palm(x, y, sc); else if (kind === 2) rock(x, y, sc); else if (kind === 3) cactus(x, y, sc * .8); else pillar(x, y, sc * .8);
       }
       // pyramids landmark (north-west)
-      c.font = '90px sans-serif'; c.fillText('🔺', 330, 300); c.font = '60px sans-serif'; c.fillText('🔺', 420, 340); c.fillText('🔺', 260, 345);
-      c.font = 'bold 26px sans-serif'; c.fillStyle = 'rgba(90,60,20,.7)'; c.fillText('أهرامات الجيزة', 335, 395);
+      c.textAlign = 'center';
+      pyramid(330, 300, 85); pyramid(440, 345, 55); pyramid(240, 350, 45);
+      c.font = 'bold 26px sans-serif'; c.fillStyle = 'rgba(90,60,20,.7)'; c.fillText('أهرامات الجيزة', 335, 415);
       c.fillText('نهر النيل', 1700, 790);
       // map edge frame
       c.strokeStyle = 'rgba(120,80,20,.8)'; c.lineWidth = 14; c.strokeRect(7, 7, WORLD_W - 14, WORLD_H - 14);
@@ -485,7 +522,7 @@
     wm.ty = h <= vh ? (vh - h) / 2 : Math.min(0, Math.max(vh - h, wm.ty));
     var wd = $('wm-world');
     wd.style.transform = 'translate(' + wm.tx + 'px,' + wm.ty + 'px) scale(' + wm.s + ')';
-    wd.style.setProperty('--ms', Math.pow(wm.s, -0.55).toFixed(3));
+    wd.style.setProperty('--ms', Math.pow(wm.s, -0.3).toFixed(3));
     wd.classList.toggle('far', wm.s < 0.55);
     if (!wm.raf) wm.raf = requestAnimationFrame(function () { wm.raf = 0; drawMini(); });
   }
@@ -543,32 +580,19 @@
     var myPal = E.palaceLevel(state);
     var lootMult = E.nileEventActive(Date.now()) ? D.NILE_EVENT.LOOT_MULT : 1;
     var i;
-    // ambient animals (not huntable): they roam the desert and make the world feel alive
-    var amb = ['🐪', '🦌', '🐫', '🦅', '🐪', '🦌', '🐎', '🦎'];
-    var ar = BT.mulberry32(4242);
-    for (i = 0; i < 16; i++) {
-      var a = document.createElement('div');
-      a.className = 'wm-amb';
-      a.textContent = amb[i % amb.length];
-      a.style.left = (80 + ar() * (WORLD_W - 160)) + 'px';
-      a.style.top = (80 + ar() * (WORLD_H - 160)) + 'px';
-      a.style.animationDuration = (14 + ar() * 18) + 's';
-      a.style.animationDelay = (-ar() * 20) + 's';
-      items.appendChild(a);
-    }
     // AI kingdoms
     mapEntries.filter(function (e2) { return e2.kind === 'ai'; }).forEach(function (e2) {
       var p = nudgeFromMe({ x: e2.x * 24, y: e2.y * 18 });
       e2._x = p.x; e2._y = p.y;
       var best = (state.bestStars || {})[e2.id] || 0;
       addItem(e2.id, 'ai', p.x, p.y,
-        '<img src="assets/bld-palace.png" style="width:' + (40 + e2.palaceLvl * 7) + 'px" alt=""><div class="wm-name">' + esc(e2.name) + '</div><div class="wm-lvl">' + starsOf(e2.palaceLvl) + (best ? ' ' + '⭐'.repeat(best) : '') + '</div>',
+        '<img src="assets/bld-palace.png" style="width:' + (62 + e2.palaceLvl * 8) + 'px" alt=""><div class="wm-name">' + esc(e2.name) + '</div><div class="wm-lvl">' + starsOf(e2.palaceLvl) + (best ? ' ' + '⭐'.repeat(best) : '') + '</div>',
         function () { attackPrep(e2); });
     });
     // event barge
     if (lootMult > 1) {
       var barge = { id: 'nile-barge', kind: 'ai', name: '⚱️ سفينة كنز النيل', arch: 'rich', palaceLvl: D.NILE_EVENT.BARGE_PAL, villageSeed: D.NILE_EVENT.BARGE_SEED };
-      addItem('nile-barge', 'barge', 1640, 800, '<div class="wm-barge">⛵</div><div class="wm-name">⚱️ كنز النيل ×٢</div>', function () { attackPrep(barge); });
+      addItem('nile-barge', 'barge', 1640, 800, '<div class="wm-barge">' + ICONS.boat + '</div><div class="wm-name">كنز النيل ×٢</div>', function () { attackPrep(barge); });
     }
     // real players + friends
     worldPlayers().forEach(function (e2) {
@@ -576,13 +600,13 @@
       var p = nudgeFromMe(isF ? polar(e2.id, 240, 420) : polar(e2.id, 320, 760));
       var shielded = e2.snapshot && e2.snapshot.createdAt && (Date.now() - e2.snapshot.createdAt < 172800000);
       addItem('p-' + e2.id, isF ? 'friend' : 'player', p.x, p.y,
-        '<img src="assets/bld-palace.png" style="width:' + (40 + e2.palaceLvl * 7) + 'px" alt="">' + (isF ? '<div class="wm-badge">👥 صديق</div>' : '') + (shielded ? '<div class="wm-badge sh">🛡️</div>' : '') +
+        '<img src="assets/bld-palace.png" style="width:' + (62 + e2.palaceLvl * 8) + 'px" alt="">' + (isF ? '<div class="wm-badge">صديق</div>' : '') + (shielded ? '<div class="wm-badge sh">' + ICONS.shield + '</div>' : '') +
         '<div class="wm-name">' + esc(e2.name) + '</div><div class="wm-lvl">' + starsOf(e2.palaceLvl) + '</div>',
         function () { playerTap(e2, isF, shielded); });
     });
     // me
     addItem('me', 'me', WORLD_W / 2, WORLD_H / 2,
-      '<div class="wm-ring"></div><img src="assets/bld-palace.png" alt=""><div class="wm-name">👑 ' + esc(state.name) + '</div><div class="wm-lvl">' + starsOf(myPal) + '</div>',
+      '<div class="wm-ring"></div><img src="assets/bld-palace.png" style="width:' + (96 + myPal * 6) + 'px" alt=""><div class="wm-name">' + esc(state.name) + ' (أنت)</div><div class="wm-lvl">' + starsOf(myPal) + '</div>',
       function () {
         openModal('<h3>👑 قلعتك: ' + esc(state.name) + '</h3><div class="muted">مستوى القصر ' + myPal + '</div><div class="modal-actions"><button class="btn btn-primary" id="m-go">ادخل القرية 🏰</button><button class="btn" id="m-close">رجوع</button></div>');
         $('m-go').addEventListener('click', function () { closeModal(); switchTab('village'); });
@@ -592,12 +616,12 @@
     E.genDesert(state, Date.now());
     state.desert.beasts.forEach(function (b) {
       var cfg = D.BEASTS[b.type];
-      addItem(b.id, 'beast', b.x, b.y, '<img src="assets/beast-' + b.type + '.png" alt=""><span class="beast-name">' + cfg.name + '</span><span class="beast-timer hidden"></span><span class="wm-hunting hidden">⚔️</span>',
+      addItem(b.id, 'beast', b.x, b.y, '<div class="bw"><img src="assets/beast-' + b.type + '.png" style="width:' + BEAST_PX[b.type] + 'px" alt=""></div><span class="beast-name">' + cfg.name + '</span><span class="beast-timer hidden"></span><span class="wm-hunting hidden">' + ICONS.swords + '</span>',
         function () { if (b.deadUntil <= Date.now()) huntModal(b); else toast('الوحش ده اتصاد، هيرجع بعد ' + fmtTime(b.deadUntil - Date.now())); });
-      wm.items[b.id].beast = b;
+      var bi = wm.items[b.id]; bi.beast = b; bi.hx = b.x; bi.hy = b.y; bi.cx = b.x; bi.cy = b.y; bi.tx = b.x; bi.ty = b.y; bi.wait = Math.random() * 4; bi.sp = 22 + Math.random() * 20; bi.flip = 1;
     });
     (state.desert.chests || []).forEach(function (ch) {
-      addItem(ch.id, 'chest', ch.x, ch.y, '<div class="wm-chest">🎁</div>',
+      addItem(ch.id, 'chest', ch.x, ch.y, '<div class="wm-chest">' + ICONS.chest + '</div>',
         function () {
           if (ch.nextAt > Date.now()) { toast('الكنز ده اتاخد، يرجع بعد ' + fmtTime(ch.nextAt - Date.now())); return; }
           var cap = E.storageCap(state);
@@ -612,6 +636,44 @@
     drawMini();
     applyView();
   }
+
+  // monsters walk around their home spot
+  var lastWalk = 0;
+  function walkLoop(ts) {
+    requestAnimationFrame(walkLoop);
+    var dt = Math.min(0.1, (ts - lastWalk) / 1000); lastWalk = ts;
+    if (!wm.ready || tab !== 'map' || !state || !state.desert) return;
+    var nowT = Date.now();
+    var hunting = {};
+    state.hunts.forEach(function (x) { hunting[x.beastId] = 1; });
+    Object.keys(wm.items).forEach(function (id) {
+      var it = wm.items[id];
+      if (!it.beast) return;
+      var frozen = it.beast.deadUntil > nowT || hunting[id];
+      var moving = false;
+      if (!frozen) {
+        if (it.wait > 0) it.wait -= dt;
+        else {
+          var dx = it.tx - it.cx, dy = it.ty - it.cy, d = Math.sqrt(dx * dx + dy * dy);
+          if (d < 3) {
+            var an = Math.random() * 6.283, r = 30 + Math.random() * 120;
+            it.tx = Math.max(60, Math.min(WORLD_W - 60, it.hx + Math.cos(an) * r));
+            it.ty = Math.max(60, Math.min(WORLD_H - 60, it.hy + Math.sin(an) * r * .7));
+            if (it.beast.type === 'crocodile') it.tx = Math.max(1450, it.tx);
+            it.wait = 0.5 + Math.random() * 3.5;
+          } else {
+            var st = Math.min(d, it.sp * dt);
+            it.cx += dx / d * st; it.cy += dy / d * st; moving = true;
+            if (Math.abs(dx) > 1) { var f = dx > 0 ? -1 : 1; if (f !== it.flip) { it.flip = f; it.el.firstChild.style.transform = 'scaleX(' + f + ')'; } }
+            it.el.style.left = it.cx + 'px'; it.el.style.top = it.cy + 'px';
+          }
+        }
+      }
+      it.el.classList.toggle('walking', moving);
+    });
+  }
+  requestAnimationFrame(walkLoop);
+
   function worldKey() {
     return state.desert.day + '|' + state.desert.beasts.length + '|' + worldPlayers().map(function (p) { return p.id + (wm.friends[p.id] ? 'f' : ''); }).join(',');
   }
@@ -971,11 +1033,13 @@
     document.querySelectorAll('.tab').forEach(function (t) {
       t.classList.toggle('active', t.dataset.tab === name);
     });
+    $('tab-menu').classList.toggle('active', ['missions', 'alliance', 'friends'].indexOf(name) >= 0);
+    $('menu-sheet').classList.add('hidden');
     if (name === 'friends') watchFriends(); else unwatchFriends();
     if (name === 'alliance') renderAlliance(); else if (NET && myAllianceId) NET.allianceChatOff(myAllianceId);
     renderAll();
   }
-  document.querySelectorAll('.tab').forEach(function (t) {
+  document.querySelectorAll('.tab[data-tab]').forEach(function (t) {
     t.addEventListener('click', function () { switchTab(t.dataset.tab); });
   });
 
@@ -1480,5 +1544,15 @@
   });
 
 
+  renderIcons();
+  $('tab-menu').addEventListener('click', function () { $('menu-sheet').classList.toggle('hidden'); });
+  $('menu-sheet').addEventListener('click', function (e) { if (e.target === $('menu-sheet')) $('menu-sheet').classList.add('hidden'); });
+  document.querySelectorAll('.menu-item').forEach(function (b) {
+    b.addEventListener('click', function () {
+      $('menu-sheet').classList.add('hidden');
+      var g = b.dataset.go;
+      if (g === 'board') showLeaderboard(); else if (g === 'store') storeModal(); else switchTab(g);
+    });
+  });
   boot();
 })();
