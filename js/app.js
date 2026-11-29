@@ -466,6 +466,50 @@
     decor();
     function decor() {
       var i, x, y;
+      // natural desert ground: tonal patches, gravel fields, cracked clay, wind ripples
+      for (i = 0; i < 150; i++) {
+        x = rnd() * WORLD_W; y = rnd() * WORLD_H;
+        var pr = 90 + rnd() * 230, pale = rnd() < .5;
+        c.save(); c.translate(x, y); c.scale(1, .55 + rnd() * .3);
+        var pg = c.createRadialGradient(0, 0, 0, 0, 0, pr);
+        pg.addColorStop(0, pale ? 'rgba(255,243,210,.30)' : 'rgba(176,128,70,.22)'); pg.addColorStop(1, 'rgba(255,255,255,0)');
+        c.fillStyle = pg; c.beginPath(); c.arc(0, 0, pr, 0, 7); c.fill(); c.restore();
+      }
+      for (i = 0; i < 46; i++) { // gravel (hamada) patches
+        x = rnd() * WORLD_W; y = rnd() * WORLD_H;
+        var gw = 70 + rnd() * 150, gh = gw * (.5 + rnd() * .3), pn = Math.round(gw * gh / 90);
+        c.fillStyle = 'rgba(140,108,72,.14)'; c.beginPath(); c.ellipse(x, y, gw, gh, rnd() * .6 - .3, 0, 7); c.fill();
+        for (var k2 = 0; k2 < pn; k2++) {
+          var ga = rnd() * 6.283, gd = Math.sqrt(rnd()), px2 = x + Math.cos(ga) * gw * gd, py2 = y + Math.sin(ga) * gh * gd, ps2 = 1.2 + rnd() * 3.2;
+          c.fillStyle = 'rgba(70,50,30,.28)'; c.beginPath(); c.ellipse(px2 + 1, py2 + 1.2, ps2, ps2 * .65, 0, 0, 7); c.fill();
+          var tone = 120 + Math.floor(rnd() * 70);
+          c.fillStyle = 'rgb(' + tone + ',' + (tone - 22) + ',' + (tone - 52) + ')'; c.beginPath(); c.ellipse(px2, py2, ps2, ps2 * .7, 0, 0, 7); c.fill();
+          c.fillStyle = 'rgba(255,240,210,.45)'; c.fillRect(px2 - ps2 * .4, py2 - ps2 * .5, ps2 * .5, ps2 * .3);
+        }
+      }
+      for (i = 0; i < 14; i++) { // dry cracked clay
+        x = 100 + rnd() * (WORLD_W - 200); y = 100 + rnd() * (WORLD_H - 200);
+        var cw = 50 + rnd() * 80;
+        c.fillStyle = 'rgba(225,200,150,.35)'; c.beginPath(); c.ellipse(x, y, cw, cw * .6, 0, 0, 7); c.fill();
+        c.strokeStyle = 'rgba(110,80,40,.38)'; c.lineWidth = 1.2;
+        for (var k3 = 0; k3 < 28; k3++) {
+          var ca = rnd() * 6.283, cd = Math.sqrt(rnd()) * cw, cx2 = x + Math.cos(ca) * cd, cy2 = y + Math.sin(ca) * cd * .6, cl = 8 + rnd() * 16, a0 = rnd() * 6.283;
+          c.beginPath(); c.moveTo(cx2, cy2);
+          for (var br = 0; br < 3; br++) { var ba = a0 + br * 2.1 + (rnd() - .5) * .6; c.moveTo(cx2, cy2); c.lineTo(cx2 + Math.cos(ba) * cl, cy2 + Math.sin(ba) * cl * .7); }
+          c.stroke();
+        }
+      }
+      for (i = 0; i < 420; i++) { // wind ripples
+        x = rnd() * WORLD_W; y = rnd() * WORLD_H;
+        var rl = 40 + rnd() * 70, ra = -.35 + rnd() * .15, rows = 4 + Math.floor(rnd() * 6);
+        for (var rr2 = 0; rr2 < rows; rr2++) {
+          var ox = x + rr2 * 3, oy = y + rr2 * 7;
+          c.strokeStyle = 'rgba(120,85,40,.16)'; c.lineWidth = 1.4;
+          c.beginPath(); c.moveTo(ox, oy); c.quadraticCurveTo(ox + rl / 2, oy + Math.sin(ra) * rl / 2 - 4, ox + rl, oy + Math.sin(ra) * rl); c.stroke();
+          c.strokeStyle = 'rgba(255,248,225,.32)'; c.lineWidth = 1;
+          c.beginPath(); c.moveTo(ox, oy - 1.5); c.quadraticCurveTo(ox + rl / 2, oy + Math.sin(ra) * rl / 2 - 5.5, ox + rl, oy + Math.sin(ra) * rl - 1.5); c.stroke();
+        }
+      }
       // dunes
       c.lineCap = 'round';
       for (i = 0; i < 160; i++) {
@@ -475,14 +519,6 @@
         c.beginPath(); c.arc(x, y, w, Math.PI * 1.1, Math.PI * 1.7); c.stroke();
         c.strokeStyle = 'rgba(160,120,60,.25)'; c.lineWidth = 4;
         c.beginPath(); c.arc(x + 8, y + 10, w, Math.PI * 1.15, Math.PI * 1.65); c.stroke();
-      }
-      // rocky badlands
-      for (i = 0; i < 12; i++) {
-        x = rnd() * WORLD_W; y = rnd() * WORLD_H;
-        for (var k = 0; k < 7; k++) {
-          c.fillStyle = 'rgba(' + (110 + Math.floor(rnd() * 30)) + ',' + (95 + Math.floor(rnd() * 20)) + ',80,.55)';
-          c.beginPath(); c.ellipse(x + (rnd() - .5) * 120, y + (rnd() - .5) * 70, 18 + rnd() * 34, 12 + rnd() * 20, rnd() * 3, 0, 7); c.fill();
-        }
       }
       // the Nile: a wide winding river from south to north
       function river(wd, col, off) {
@@ -496,6 +532,16 @@
       river(112, '#9fd3d8', 0);
       river(86, '#4aa3c7', 0);
       river(30, 'rgba(255,255,255,.28)', 0);
+      // realistic boulders and clusters on the ground (skip the river)
+      function dry(px, py) { var d = c.getImageData(Math.max(0, Math.min(WORLD_W - 1, px)), Math.max(0, Math.min(WORLD_H - 1, py)), 1, 1).data; return d[2] < d[0] + 10; }
+      var rr3 = 0;
+      function rockSpot(px, py, size, kind) { if (px < 40 || py < 40 || px > WORLD_W - 40 || py > WORLD_H - 40 || !dry(Math.round(px), Math.round(py))) return; NKRocks.scatter(c, px, py, size, 3000 + (rr3++), kind); }
+      for (i = 0; i < 16; i++) { // rocky badlands: big boulder + satellites
+        x = 120 + rnd() * (WORLD_W - 240); y = 120 + rnd() * (WORLD_H - 240);
+        var bn = 4 + Math.floor(rnd() * 5);
+        for (var k = 0; k < bn; k++) rockSpot(x + (rnd() - .5) * 190, y + (rnd() - .5) * 110, k === 0 ? 46 + rnd() * 24 : 12 + rnd() * 30, rnd() < .35 ? 'sand' : 'stone');
+      }
+      for (i = 0; i < 90; i++) rockSpot(rnd() * WORLD_W, rnd() * WORLD_H, 9 + rnd() * 22, rnd() < .3 ? 'sand' : 'stone');
       // oases + palms + ruins (drawn shapes, no emoji fonts)
       function palm(px, py, sc) {
         c.strokeStyle = '#7a5226'; c.lineWidth = 4 * sc; c.beginPath(); c.moveTo(px, py + 22 * sc); c.quadraticCurveTo(px + 4 * sc, py + 8 * sc, px, py - 6 * sc); c.stroke();
@@ -649,7 +695,7 @@
     E.genNodes(state);
     state.nodes.list.forEach(function (n) {
       var ic = n.type === 'tree' ? 'tree' : n.type === 'stone' ? 'rock' : 'orevein';
-      var tv = n.type === 'tree' ? treeVar(n.id) : 0, nsvg = n.type === 'tree' ? TREE_SVGS[tv] : ICONS[ic];
+      var tv = n.type === 'tree' ? treeVar(n.id) : 0, nsvg = n.type === 'tree' ? TREE_SVGS[tv] : '<img class="rk" src="' + NKRocks.sprite(n.type === 'ore' ? 'ore' : 'stone', treeVar(n.id) % 5, 1) + '" alt="">';
       addItem(n.id, 'node', n.x, n.y, '<div class="wm-nd nd-' + n.type + '"' + (n.type === 'tree' ? ' style="width:' + TREE_W[tv] + 'px"' : '') + '>' + nsvg + '</div><span class="nd-tag">' + D.NODE_TYPES[n.type].name + '</span>', function () { sendUnitToNode(n); });
       wm.items[n.id].node = n;
     });
