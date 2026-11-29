@@ -133,10 +133,17 @@
 
   // وحوش الصحراء: huntable beasts on the wide desert map
   var BEASTS = {
-    scorpion: { name: 'عقرب الصحراء', power: 300, reward: { food: 150, coins: 1 }, desc: 'سريع وسام، بيختبئ تحت الرمال.' },
-    hyena: { name: 'ضبع الصحراء', power: 450, reward: { food: 250, coins: 2 }, desc: 'بيهاجم في مجموعات، جعان دايماً.' },
-    cobra: { name: 'كوبرا الملك', power: 700, reward: { food: 400, coins: 3 }, desc: 'حارسة المعابد القديمة.' },
-    crocodile: { name: 'تمساح النيل', power: 1000, reward: { food: 600, coins: 5 }, desc: 'وحش النهر الأسطوري، أقوى صيد.' }
+    scorpion: { minPal: 1, name: 'عقرب الصحراء', power: 300, reward: { food: 150, coins: 1 }, desc: 'سريع وسام، بيختبئ تحت الرمال.' },
+    hyena: { minPal: 2, name: 'ضبع الصحراء', power: 450, reward: { food: 250, coins: 2 }, desc: 'بيهاجم في مجموعات، جعان دايماً.' },
+    cobra: { minPal: 3, name: 'كوبرا الملك', power: 700, reward: { food: 400, coins: 3 }, desc: 'حارسة المعابد القديمة.' },
+    crocodile: { minPal: 4, name: 'تمساح النيل', power: 1000, reward: { food: 600, coins: 5 }, desc: 'وحش النهر الأسطوري، أقوى صيد.' }
+  };
+  var ELITE = { powerMult: 1.8, rewardMult: 2.5, coinsBonus: 2 };
+  var PALACE_TIERS = {
+    1: { name: 'قرية', unlock: 'عقارب الصحراء، المباني الأساسية' },
+    2: { name: 'حصن', unlock: 'الضباع، الأبراج والمخازن' },
+    3: { name: 'قلعة', unlock: 'كوبرا الملك، الثكنات، الكباش' },
+    4: { name: 'مملكة', unlock: 'تمساح النيل، الأسوار، فرسان الحراسة' }
   };
   var HUNT_SECONDS = 60;
   var BEAST_RESPAWN_MS = 3600000;
@@ -189,7 +196,7 @@
     BANNED_WORDS: BANNED_WORDS, filterText: filterText, CHAT_TERMS: CHAT_TERMS,
     GRID: GRID,
     START: { gold: 800, food: 600, coins: 20, wood: 400, stone: 300, ore: 100 },
-    RES_KEYS: RES_KEYS, RES_NAMES: RES_NAMES, NODE_TYPES: NODE_TYPES,
+    ELITE: ELITE, PALACE_TIERS: PALACE_TIERS, RES_KEYS: RES_KEYS, RES_NAMES: RES_NAMES, NODE_TYPES: NODE_TYPES,
     BASE_CAP: 1500,          // resource cap before storage buildings
     BASE_ARMY: 10,           // army space before camps
     COIN_PER_MINUTE: 1,      // speed-up cost: 1 coin per started 2 minutes remaining

@@ -181,6 +181,11 @@
   function track(s, metric, amount) {
     if (!amount) return;
     s.stats[metric] = (s.stats[metric] || 0) + amount;
+    var wk = weekKey(Date.now());
+    if (!s.weekly || s.weekly.key !== wk) s.weekly = { key: wk, hunts: 0, wins: 0, loot: 0 };
+    if (metric === 'beasts_killed') s.weekly.hunts += amount;
+    else if (metric === 'wins') s.weekly.wins += amount;
+    else if (metric === 'gold_looted') s.weekly.loot += amount;
     if (s.missions) s.missions.items.forEach(function (m) {
       if (m.metric === metric && !m.claimed) m.progress = Math.min(m.goal, m.progress + amount);
     });
@@ -347,7 +352,7 @@
 
   function genDesert(s, nowTs) {
     var day = dayKey(nowTs);
-    if (s.desert && s.desert.v === 2 && s.desert.day === day && Array.isArray(s.desert.beasts)) return;
+    if (s.desert && s.desert.v === 3 && s.desert.day === day && Array.isArray(s.desert.beasts)) return;
     var W = 2400, H = 1800;
     var types = ['scorpion', 'scorpion', 'scorpion', 'hyena', 'hyena', 'cobra', 'cobra', 'crocodile'];
     var beasts = [];
@@ -358,22 +363,39 @@
       var ty = types[Math.floor(Math.random() * types.length)];
       // crocodiles live near the Nile (east side)
       if (ty === 'crocodile') { x = 1500 + Math.floor(Math.random() * 500); }
-      beasts.push({ id: 'b' + i, type: ty, x: x, y: y, deadUntil: 0 });
+      beasts.push({ id: 'b' + i, type: ty, x: x, y: y, deadUntil: 0, elite: Math.random() < 0.18 });
     }
     var chests = [];
     for (var j = 0; j < 12; j++) {
       chests.push({ id: 'c' + j, x: 100 + Math.floor(Math.random() * (W - 200)), y: 100 + Math.floor(Math.random() * (H - 200)), gold: 60 + Math.floor(Math.random() * 90), food: 60 + Math.floor(Math.random() * 90), nextAt: 0 });
     }
-    s.desert = { v: 2, day: day, beasts: beasts, chests: chests };
+    s.desert = { v: 3, day: day, beasts: beasts, chests: chests };
   }
 
+  function beastStats(b) {
+    var c = DATA.BEASTS[b.type], el = !!b.elite, E2 = DATA.ELITE;
+    return {
+      power: Math.round(c.power * (el ? E2.powerMult : 1)),
+      food: Math.round((c.reward.food || 0) * (el ? E2.rewardMult : 1)),
+      coins: (c.reward.coins || 0) + (el ? E2.coinsBonus : 0),
+      minPal: Math.min(DATA.MAX_LEVEL, c.minPal + (el ? 1 : 0)), elite: el
+    };
+  }
+  function huntPreview(s, b) {
+    var st = beastStats(b), power = 0, n = 0;
+    HUNTER_TYPES.forEach(function (t) { var c = s.troops[t] || 0; power += c * unitPower(t); n += c; });
+    var pal = palaceLevel(s);
+    return { need: st.power, have: power, hunters: n, minPal: st.minPal, locked: pal < st.minPal, canWin: power >= st.power, stats: st };
+  }
   function sendHunt(s, beastId, nowTs) {
     genDesert(s, nowTs);
     var b = null;
     s.desert.beasts.forEach(function (x) { if (x.id === beastId) b = x; });
     if (!b) return { ok: false, err: 'الوحش مش موجود' };
     if (b.deadUntil > nowTs) return { ok: false, err: 'الوحش ده اتصاد، هيرجع تاني' };
-    var need = DATA.BEASTS[b.type].power;
+    var bs = beastStats(b);
+    if (palaceLevel(s) < bs.minPal) return { ok: false, err: 'محتاج قصر مستوى ' + bs.minPal + ' عشان تصطاد ده (' + DATA.PALACE_TIERS[bs.minPal].name + ')' };
+    var need = bs.power;
     var squad = { soldier: 0, archer: 0, knight: 0 };
     var power = 0;
     while (power < need) {
@@ -400,17 +422,17 @@
       s.hunts.splice(i, 1);
       var b = null;
       if (s.desert && s.desert.beasts) s.desert.beasts.forEach(function (x) { if (x.id === h.beastId) b = x; });
-      var success = b && h.power >= DATA.BEASTS[b.type].power;
+      var bst = b ? beastStats(b) : null, success = b && h.power >= bst.power;
       var squad = h.squad;
       if (success) {
-        var r = DATA.BEASTS[b.type].reward;
+        var r = { food: bst.food, coins: bst.coins };
         s.res.food += r.food || 0;
         if (r.coins) s.coins += r.coins;
         track(s, 'beasts_killed', 1);
         b.deadUntil = t + DATA.BEAST_RESPAWN_MS;
         // light losses on a close call
         var lost = 0;
-        if (h.power < DATA.BEASTS[b.type].power * 1.5 && squad.soldier > 0) { squad.soldier -= 1; lost = 1; }
+        if (h.power < bst.power * 1.5 && squad.soldier > 0) { squad.soldier -= 1; lost = 1; }
         s.lastHunt = { ok: true, beast: DATA.BEASTS[b.type].name, food: r.food || 0, coins: r.coins || 0, lost: lost, ts: t };
       } else {
         // failed hunt: lose one hunter
@@ -467,7 +489,7 @@
     questStatus: questStatus, claimQuest: claimQuest, questReady: questReady,
     nileEventActive: nileEventActive, nileEventEndsAt: nileEventEndsAt,
     weekKey: weekKey, weeklyGoal: weeklyGoal,
-    genDesert: genDesert, sendHunt: sendHunt, resolveHunts: resolveHunts,
+    genDesert: genDesert, beastStats: beastStats, huntPreview: huntPreview, sendHunt: sendHunt, resolveHunts: resolveHunts,
     placeBuilding: placeBuilding, startUpgrade: startUpgrade, speedUp: speedUp, speedUpCost: speedUpCost,
     collect: collect, train: train, track: track, claimMission: claimMission,
     storageCap: storageCap, armySpace: armySpace, armyUsed: armyUsed, queuedSpace: queuedSpace,

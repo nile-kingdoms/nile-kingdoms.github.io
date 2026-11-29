@@ -36,6 +36,7 @@
     minus: IC('<path d="M5 12h14"/>'),
     target: IC('<circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="2.2" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/>'),
     shield: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l8 3v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V5z" fill="#64748b" stroke="#fff" stroke-width="1.6"/></svg>',
+    scroll: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h11a2 2 0 0 1 2 2v13a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3V6" fill="#fbeecb" stroke="#a9780a" stroke-width="1.6"/><path d="M9 8h7M9 12h7M9 16h5" stroke="#a9780a" stroke-width="1.5" stroke-linecap="round"/><path d="M6 3a2 2 0 0 0-2 2v1h3" fill="none" stroke="#a9780a" stroke-width="1.6"/></svg>',
     swords: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l9 9M20 4l-9 9M6 17l-2 2M18 17l2 2M9 14l-3 3M15 14l3 3" stroke="#c0392b" stroke-width="2.2" stroke-linecap="round"/></svg>',
     chest: '<svg viewBox="0 0 32 28" aria-hidden="true"><path d="M3 12a13 8 0 0126 0v12H3z" fill="#b8742a" stroke="#5a3510" stroke-width="2" stroke-linejoin="round"/><path d="M3 14h26" stroke="#5a3510" stroke-width="2"/><rect x="13" y="12" width="6" height="7" rx="1.2" fill="#f5c542" stroke="#5a3510" stroke-width="1.5"/></svg>',
     boat: '<svg viewBox="0 0 48 44" aria-hidden="true"><path d="M24 4v28" stroke="#5a3510" stroke-width="2.4"/><path d="M26 6c10 4 14 13 16 22H26z" fill="#fff8e1" stroke="#8a6a1a" stroke-width="1.8" stroke-linejoin="round"/><path d="M22 10C14 14 10 22 8 30h14z" fill="#f3e0a8" stroke="#8a6a1a" stroke-width="1.8" stroke-linejoin="round"/><path d="M4 32h40l-6 9H10z" fill="#8a4b14" stroke="#4a2808" stroke-width="2" stroke-linejoin="round"/><circle cx="24" cy="36" r="2.6" fill="#f5c542"/></svg>'
@@ -120,29 +121,34 @@
   }
 
   // ---------- village ----------
-  function renderQuestCard() {
-    var host = $('screen-village');
-    var card = $('quest-card');
-    if (!card) {
-      card = document.createElement('div');
-      card.id = 'quest-card';
-      host.insertBefore(card, host.firstChild);
-    }
+  var GOAL_TAB = { collect: 'village', build: 'village', train: 'army', raid: 'map', star: 'map', palace2: 'village' };
+  function nextGoal() {
     var st = E.questStatus(state);
-    if (st.allDone) { card.classList.add('hidden'); return; }
-    card.classList.remove('hidden');
-    var r = st.quest.reward;
+    if (!st.allDone) return { title: st.quest.text, head: 'طريق الملك ' + (st.idx + 1) + '/' + st.total, ready: st.ready, reward: st.quest.reward, go: GOAL_TAB[st.quest.id] || 'village', quest: true };
+    var pal = E.palaceLevel(state);
+    if (pal < D.MAX_LEVEL) { var nt = D.PALACE_TIERS[pal + 1]; return { title: 'طوّر القصر لمستوى ' + nt.name, head: 'هدفك الجاي', sub: 'يفتح: ' + nt.unlock, go: 'village' }; }
+    var hasElite = state.desert && state.desert.beasts.some(function (x) { return x.elite && x.deadUntil <= Date.now(); });
+    if (hasElite) return { title: 'اصطد وحش نخبة (عليه نجمة ذهبية)', head: 'هدفك الجاي', sub: 'غنيمته ×٢.٥', go: 'map' };
+    return { title: 'انضم لتحالف وحقق هدف الأسبوع', head: 'هدفك الجاي', go: 'alliance' };
+  }
+  function renderQuestCard() {
+    var bar = $('goal-bar');
+    if (!bar) {
+      bar = document.createElement('div'); bar.id = 'goal-bar';
+      var hud = $('hud'); hud.parentNode.insertBefore(bar, hud.nextSibling);
+    }
+    if (!state || ['village', 'army', 'map', 'missions', 'friends', 'alliance'].indexOf(tab) < 0) { bar.classList.add('hidden'); return; }
+    var g = nextGoal();
+    bar.classList.remove('hidden');
+    bar.classList.toggle('q-ready', !!g.ready);
     var parts = [];
-    if (r.gold) parts.push('🪙' + r.gold);
-    if (r.food) parts.push('🌾' + r.food);
-    if (r.coins) parts.push('💎' + r.coins);
-    card.innerHTML = '<div class="q-head">📜 طريق الملك · مهمة ' + (st.idx + 1) + ' من ' + st.total + '</div>' +
-      '<div class="q-text">' + st.quest.text + '</div>' +
-      '<div class="q-row"><span class="muted">المكافأة: ' + parts.join(' · ') + '</span>' +
-      (st.ready ? '<button class="btn btn-small btn-gold" id="q-claim">استلم ✔</button>' : '') + '</div>';
-    if (st.ready) {
-      card.classList.add('q-ready');
-      $('q-claim').addEventListener('click', function () {
+    if (g.reward) { if (g.reward.gold) parts.push('<span class="ci">' + ICONS.coin + '</span>' + g.reward.gold); if (g.reward.food) parts.push('<span class="ci">' + ICONS.food + '</span>' + g.reward.food); if (g.reward.coins) parts.push('<span class="ci">' + ICONS.gem + '</span>' + g.reward.coins); }
+    bar.innerHTML = '<div class="gb-ic">' + ICONS.scroll + '</div><div class="gb-txt"><div class="gb-head">' + g.head + '</div><div class="gb-title">' + g.title + '</div>' +
+      (g.sub ? '<div class="gb-sub">' + g.sub + '</div>' : (parts.length ? '<div class="gb-sub">المكافأة: ' + parts.join(' · ') + '</div>' : '')) + '</div>' +
+      (g.ready ? '<button class="btn btn-small btn-gold" id="q-claim">استلم</button>' : '<button class="btn btn-small gb-go" id="q-go">روح</button>');
+    if (g.ready) {
+      $('q-claim').addEventListener('click', function (ev) {
+        ev.stopPropagation();
         var done = E.claimQuest(state);
         if (!done) return;
         SFX.win(); save();
@@ -151,13 +157,11 @@
             '<p class="result-line">كمّلت طريق الملك كله! بقيت قائد حقيقي لمملكتك 👑</p>' +
             '<div class="modal-actions"><button class="btn btn-gold" id="m-ok">يلا نحكم!</button></div>');
           $('m-ok').addEventListener('click', closeModal);
-        } else {
-          toast('مهمة كاملة! المكافأة وصلت 🎁');
-        }
+        } else toast('مهمة كاملة! المكافأة وصلت 🎁');
         renderAll();
       });
     } else {
-      card.classList.remove('q-ready');
+      $('q-go').addEventListener('click', function () { switchTab(g.go); });
     }
   }
 
@@ -302,6 +306,10 @@
       actions += '<div class="muted" style="text-align:center">طوّر القصر الأول 🏰</div>';
     }
     actions += '<button class="btn" id="m-close">رجوع</button>';
+    if (b.type === 'palace') {
+      var tr = D.PALACE_TIERS[b.lvl], tn = D.PALACE_TIERS[b.lvl + 1];
+      html += '<div class="card"><div class="muted">رتبتك الحالية</div><b>' + tr.name + ' (مستوى ' + b.lvl + ')</b><div class="muted">فاتح: ' + tr.unlock + '</div>' + (tn ? '<div class="muted" style="margin-top:4px">الرتبة الجاية: <b>' + tn.name + '</b> تفتح: ' + tn.unlock + '</div>' : '') + '</div>';
+    }
     if (b.type === 'palace' && b.lvl < maxL && b.lvl < cfg.levels.length) {
       html += '<div class="card"><div class="muted">مرسوم ملكي 👑</div>' +
         'مستوى القصر ' + (b.lvl + 1) + ' يفتح ترقية كل المباني لمستوى ' + (b.lvl + 1) + '، وجيش أكبر وغنايم أحسن</div>';
@@ -646,7 +654,7 @@
       e2._x = p.x; e2._y = p.y;
       var best = (state.bestStars || {})[e2.id] || 0;
       addItem(e2.id, 'ai', p.x, p.y,
-        '<img src="assets/bld-palace.png" style="width:' + (62 + e2.palaceLvl * 8) + 'px" alt=""><div class="wm-name">' + esc(e2.name) + '</div><div class="wm-lvl">' + starsOf(e2.palaceLvl) + (best ? ' ' + '⭐'.repeat(best) : '') + '</div>',
+        '<img src="assets/bld-palace.png" style="width:' + (62 + e2.palaceLvl * 8) + 'px" alt=""><div class="wm-name">' + esc(e2.name) + '</div><div class="wm-lvl">' + starsOf(e2.palaceLvl) + (best ? ' ' + '⭐'.repeat(best) : '') + '</div>' + threatChip(e2) + '<span class="tap-ring"></span>',
         function () { attackPrep(e2); });
     });
     // event barge
@@ -661,7 +669,7 @@
       var shielded = e2.snapshot && e2.snapshot.createdAt && (Date.now() - e2.snapshot.createdAt < 172800000);
       addItem('p-' + e2.id, isF ? 'friend' : 'player', p.x, p.y,
         '<img src="assets/bld-palace.png" style="width:' + (62 + e2.palaceLvl * 8) + 'px" alt="">' + (isF ? '<div class="wm-badge">صديق</div>' : '') + (shielded ? '<div class="wm-badge sh">' + ICONS.shield + '</div>' : '') +
-        '<div class="wm-name">' + esc(e2.name) + '</div><div class="wm-lvl">' + starsOf(e2.palaceLvl) + '</div>',
+        '<div class="wm-name">' + esc(e2.name) + '</div><div class="wm-lvl">' + starsOf(e2.palaceLvl) + '</div>' + (isF ? '' : threatChip(e2)) + '<span class="tap-ring"></span>',
         function () { playerTap(e2, isF, shielded); });
     });
     // me
@@ -675,10 +683,11 @@
     // beasts + chests
     E.genDesert(state, Date.now());
     state.desert.beasts.forEach(function (b) {
-      var cfg = D.BEASTS[b.type];
-      addItem(b.id, 'beast', b.x, b.y, '<div class="bw"><img src="assets/beast-' + b.type + '.png" style="width:' + BEAST_PX[b.type] + 'px" alt=""></div><span class="beast-name">' + cfg.name + '</span><span class="beast-timer hidden"></span><span class="wm-hunting hidden">' + ICONS.swords + '</span>',
+      var cfg = D.BEASTS[b.type], hp0 = E.huntPreview(state, b), tcls = hp0.locked ? 'lock' : hp0.canWin ? 'ok' : 'hard';
+      var pips = ''; for (var pp = 0; pp < hp0.minPal; pp++) pips += '<i></i>';
+      addItem(b.id, 'beast', b.x, b.y, '<div class="bthreat bt-' + tcls + (b.elite ? ' elite' : '') + '">' + pips + (b.elite ? '<b>★</b>' : '') + '</div><div class="bw"><img src="assets/beast-' + b.type + '.png" style="width:' + BEAST_PX[b.type] + 'px" alt=""></div><span class="beast-name">' + cfg.name + '</span><span class="beast-timer hidden"></span><span class="wm-hunting hidden">' + ICONS.swords + '</span>',
         function () { if (b.deadUntil <= Date.now()) huntModal(b); else toast('الوحش ده اتصاد، هيرجع بعد ' + fmtTime(b.deadUntil - Date.now())); });
-      var bi = wm.items[b.id]; bi.beast = b; bi.hx = b.x; bi.hy = b.y; bi.cx = b.x; bi.cy = b.y; bi.tx = b.x; bi.ty = b.y; bi.wait = Math.random() * 1.5; bi.sp = 34 + Math.random() * 26; bi.flip = 1;
+      var bi = wm.items[b.id]; if (b.elite) bi.el.classList.add('elite-beast'); bi.beast = b; bi.hx = b.x; bi.hy = b.y; bi.cx = b.x; bi.cy = b.y; bi.tx = b.x; bi.ty = b.y; bi.wait = Math.random() * 1.5; bi.sp = 34 + Math.random() * 26; bi.flip = 1;
     });
     (state.desert.chests || []).forEach(function (ch) {
       addItem(ch.id, 'chest', ch.x, ch.y, '<div class="wm-chest">' + ICONS.chest + '</div>',
@@ -820,8 +829,27 @@
   }
   requestAnimationFrame(walkLoop);
 
+  var threatCache = {};
+  function threatFor(entry) {
+    var v = entry.kind === 'player' ? (entry.snapshot ? { buildings: entry.snapshot.buildings, loot: entry.snapshot.res || { gold: 0, food: 0 } } : null)
+      : AI.genVillage(entry.villageSeed, entry.palaceLvl, entry.arch);
+    if (!v) return { cls: 'na', loot: 0 };
+    var used = E.armyUsed(state), key = entry.id + '|' + JSON.stringify(state.troops);
+    if (threatCache[key]) return threatCache[key];
+    var cls = 'na', loot = Math.round(v.loot.gold * D.LOOT_RATIO);
+    if (used > 0) {
+      var defB = v.buildings.map(function (b) { return { type: b.type, x: b.x, y: b.y, lvl: b.lvl }; });
+      var pct = BT.simulate(defB, deployFor(state.troops, 'west'), v.loot, 12345).result.pct;
+      cls = pct >= 100 ? 'ok' : pct >= 60 ? 'mid' : pct >= 30 ? 'warn' : 'bad';
+    }
+    return (threatCache[key] = { cls: cls, loot: loot });
+  }
+  function threatChip(entry) {
+    var t = threatFor(entry);
+    return '<div class="wm-threat t-' + t.cls + '"><span class="dot"></span><span class="ci">' + ICONS.coin + '</span>' + fmt(t.loot) + '</div>';
+  }
   function worldKey() {
-    return state.desert.day + '|' + state.desert.beasts.length + '|' + worldPlayers().map(function (p) { return p.id + (wm.friends[p.id] ? 'f' : ''); }).join(',');
+    return E.armyUsed(state) + '|' + E.palaceLevel(state) + '|' + state.desert.day + '|' + state.desert.beasts.length + '|' + worldPlayers().map(function (p) { return p.id + (wm.friends[p.id] ? 'f' : ''); }).join(',');
   }
 
   function playerTap(e2, isF, shielded) {
@@ -968,39 +996,82 @@
   }
 
   // ---------- battle ----------
-  function attackPrep(entry) {
+  var EDGES = { west: 'الغرب', north: 'الشمال', south: 'الجنوب', east: 'الشرق' };
+  var RANGED = { archer: 1, catapult: 1 };
+  function deployFor(troops, edge) {
+    var order = ['ram', 'knight', 'soldier', 'archer', 'catapult'], list = [], n = 0, G = D.GRID;
+    order.forEach(function (k) { for (var i = 0; i < (troops[k] || 0); i++) list.push(k); });
+    list.forEach(function (k, idx) {
+      var depth = RANGED[k] ? 0.5 : 1.5, along = 0.8 + (idx * 0.9) % (G - 1.6);
+      var d = { troop: k };
+      if (edge === 'west') { d.x = depth; d.y = along; }
+      else if (edge === 'east') { d.x = G - depth; d.y = along; }
+      else if (edge === 'north') { d.x = along; d.y = depth; }
+      else { d.x = along; d.y = G - depth; }
+      n++; list[idx] = d;
+    });
+    return list;
+  }
+  function intelFor(buildings) {
+    var g = BT.garrisonFor(buildings), cnt = {}, towers = 0, walls = 0;
+    g.forEach(function (u) { cnt[u.troop] = (cnt[u.troop] || 0) + 1; });
+    buildings.forEach(function (b) { if (b.type === 'tower') towers++; if (b.type === 'wall') walls++; });
+    return { garrison: cnt, garTotal: g.length, towers: towers, walls: walls };
+  }
+  function tipsFor(intel, troops) {
+    var t = [], siege = (troops.ram || 0) + (troops.catapult || 0);
+    if ((intel.towers || intel.walls) && !siege) t.push('فيه ' + (intel.towers ? 'أبراج' : 'أسوار') + ': الكباش والمنجنيق بتهدها أسرع بكتير.');
+    if ((intel.garrison.archer || 0) >= 2 && !(troops.knight)) t.push('عندهم رماة: الفرسان بتكسرهم (×1.6).');
+    if ((intel.garrison.knight || 0) >= 1 && !(troops.soldier)) t.push('عندهم فرسان: الجنود بتغلبهم (×1.5).');
+    if ((intel.garrison.soldier || 0) >= 3 && !(troops.archer)) t.push('عندهم جنود: الرماة بيضربوهم من بعيد (×1.4).');
+    if (intel.towers && (troops.archer || 0) > 0 && !(troops.knight)) t.push('الرماة بيتفادوا الأبراج، فحطهم بعيد عنها.');
+    return t.slice(0, 3);
+  }
+  function attackPrep(entry, edge) {
+    edge = edge || 'west';
     var used = E.armyUsed(state);
     if (used <= 0) { toast('جيشك فاضي، درّب جنود الأول ⚔️'); switchTab('army'); return; }
     var v = entry.kind === 'player'
       ? { buildings: entry.snapshot.buildings, loot: entry.snapshot.res || { gold: 0, food: 0 } }
       : AI.genVillage(entry.villageSeed, entry.palaceLvl, entry.arch);
+    var mult = E.nileEventActive(Date.now()) ? D.NILE_EVENT.LOOT_MULT : 1;
+    var intel = intelFor(v.buildings);
+    var deployPrev = deployFor(state.troops, edge);
+    var defB = v.buildings.map(function (b) { return { type: b.type, x: b.x, y: b.y, lvl: b.lvl }; });
+    var pv = BT.simulate(defB, deployPrev, v.loot, 12345).result;
+    var verdict = pv.pct >= 100 ? ['ok', 'نصر مضمون تقريباً'] : pv.pct >= 60 ? ['mid', 'فرصة كويسة'] : pv.pct >= 30 ? ['warn', 'معركة صعبة'] : ['bad', 'خطر: هتخسر'];
+    var armyH = '', gk = '';
+    ['soldier', 'archer', 'knight', 'ram', 'catapult'].forEach(function (k) { if (state.troops[k] > 0) armyH += '<span class="pv-chip"><img class="u-img sm" src="assets/unit-' + k + '.png" alt="">×' + state.troops[k] + '</span>'; });
+    ['soldier', 'archer', 'knight'].forEach(function (k) { if (intel.garrison[k]) gk += '<span class="pv-chip"><img class="u-img sm" src="assets/unit-' + k + '.png" alt="">×' + intel.garrison[k] + '</span>'; });
+    var tips = tipsFor(intel, state.troops);
+    var lost = 0; Object.keys(pv.lost).forEach(function (k) { lost += pv.lost[k]; });
+    var edgesH = Object.keys(EDGES).map(function (e) { return '<button class="edge-btn' + (e === edge ? ' on' : '') + '" data-edge="' + e + '">' + EDGES[e] + '</button>'; }).join('');
     var html = '<h3>غزوة على ' + entry.name + '</h3>' +
-      '<p class="muted">هتبعت كل جيشك الجاهز. اللي ينجو يرجع معاك.</p>' +
+      '<div class="pv-verdict ' + verdict[0] + '"><b>' + verdict[1] + '</b><span>التوقع: تدمير ' + pv.pct + '% · ' + pv.stars + ' نجوم · خسارة تقريبية ' + lost + ' جندي</span></div>' +
+      '<div class="pv-row"><div class="muted">جيشك</div><div class="pv-chips">' + armyH + '</div></div>' +
+      '<div class="pv-row"><div class="muted">دفاعهم</div><div class="pv-chips">' + (gk || '<span class="muted">مفيش جنود</span>') +
+      (intel.towers ? '<span class="pv-chip">برج×' + intel.towers + '</span>' : '') + (intel.walls ? '<span class="pv-chip">سور×' + intel.walls + '</span>' : '') + '</div></div>' +
+      '<div class="pv-row"><div class="muted">من أي جهة تهجم؟ (بتغيّر ترتيب الوصول للأبراج)</div><div class="edge-row">' + edgesH + '</div></div>' +
+      (tips.length ? '<div class="card pv-tips"><b>نصائح</b><ul>' + tips.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul></div>' : '') +
       '<div class="card"><div class="muted">الغنيمة عند التدمير الكامل:</div>' +
-      '<b>🪙' + fmt(v.loot.gold * D.LOOT_RATIO * (E.nileEventActive(Date.now()) ? D.NILE_EVENT.LOOT_MULT : 1)) + ' · 🌾' + fmt(v.loot.food * D.LOOT_RATIO * (E.nileEventActive(Date.now()) ? D.NILE_EVENT.LOOT_MULT : 1)) + '</b>' +
-      (E.nileEventActive(Date.now()) ? '<div class="muted">⚱️ مضاعفة بمناسبة كنز النيل</div>' : '') + '</div>' +
-      '<div class="card"><div class="muted">النجوم:</div>⭐ دمّر ٥٠٪ · ⭐⭐ اهدم القصر · ⭐⭐⭐ دمّر ١٠٠٪</div>' +
+      '<b>🪙' + fmt(v.loot.gold * D.LOOT_RATIO * mult) + ' · 🌾' + fmt(v.loot.food * D.LOOT_RATIO * mult) + '</b>' +
+      (mult > 1 ? '<div class="muted">⚱️ مضاعفة بمناسبة كنز النيل</div>' : '') + '</div>' +
       '<div class="modal-actions"><button class="btn btn-danger" id="m-attack">ابدأ الهجوم ⚔️</button>' +
       '<button class="btn" id="m-close">رجوع</button></div>';
     openModal(html);
+    Array.prototype.forEach.call(document.querySelectorAll('.edge-btn'), function (bt) {
+      bt.addEventListener('click', function () { attackPrep(entry, bt.getAttribute('data-edge')); });
+    });
     $('m-attack').addEventListener('click', function () {
       closeModal();
-      startBattle(entry, v);
+      startBattle(entry, v, edge);
     });
     $('m-close').addEventListener('click', closeModal);
   }
 
-  function startBattle(entry, village) {
+  function startBattle(entry, village, edge) {
     SFX.war();
-    // deploy whole army along the west edge
-    var deploy = [];
-    var y = 1;
-    Object.keys(state.troops).forEach(function (k) {
-      for (var i = 0; i < state.troops[k]; i++) {
-        deploy.push({ troop: k, x: 0.5, y: 0.5 + (y % (D.GRID - 1)) });
-        y += 0.8;
-      }
-    });
+    var deploy = deployFor(state.troops, edge || 'west');
     var sent = {};
     deploy.forEach(function (d) { sent[d.troop] = (sent[d.troop] || 0) + 1; });
     // remove sent troops now
@@ -1055,6 +1126,15 @@
       grid.appendChild(el);
       battle.els.t.push(el);
     });
+    battle.els.g = [];
+    (battle.sim.garrison || []).forEach(function (g, i) {
+      var f0 = battle.sim.frames[0].def[i];
+      var el = document.createElement('div');
+      el.className = 'bt foe';
+      el.innerHTML = '<img class="bt-img" src="assets/unit-' + g.troop + '.png" alt="">';
+      el.style.left = (f0[0] / D.GRID * 100) + '%'; el.style.top = (f0[1] / D.GRID * 100) + '%';
+      grid.appendChild(el); battle.els.g.push(el);
+    });
     renderBattleFrame();
   }
 
@@ -1067,6 +1147,11 @@
       el.style.left = (tr[0] / D.GRID * 100) + '%';
       el.style.top = (tr[1] / D.GRID * 100) + '%';
       el.classList.toggle('dead', !tr[2]);
+    });
+    (f.def || []).forEach(function (u, i) {
+      var el = battle.els.g[i]; if (!el) return;
+      el.style.left = (u[0] / D.GRID * 100) + '%'; el.style.top = (u[1] / D.GRID * 100) + '%';
+      el.classList.toggle('dead', !u[2]);
     });
     f.bhp.forEach(function (hp, i) {
       var el = battle.els.b[i];
@@ -1118,6 +1203,7 @@
       '<div class="result-line">التدمير: ' + r.pct + '%</div>' +
       '<div class="result-line">الغنيمة: 🪙' + gotGold + ' · 🌾' + gotFood + '</div>' +
       (eventMult > 1 ? '<div class="result-line">⚱️ كنز النيل: الغنيمة مضاعفة!</div>' : '') +
+      summaryHtml(r, battle.sim, carry) +
       (r.stars === 0 ? '<div class="result-line muted">النجمة الأولى: دمّر ٥٠٪ من المباني</div>' :
        r.stars === 1 ? '<div class="result-line muted">النجمة التانية: اهدم القصر 🏰</div>' :
        r.stars === 2 ? '<div class="result-line muted">النجمة التالتة: دمّر كل حاجة (١٠٠٪)</div>' : '') +
@@ -1129,6 +1215,23 @@
       showScreen(tab === 'map' ? 'map' : 'village');
       renderAll();
     });
+  }
+
+  var BNAMES = { palace: 'القصر', mine: 'منجم', farm: 'مزرعة', storage: 'مخزن', barracks: 'ثكنة', camp: 'معسكر', tower: 'برج', wall: 'سور' };
+  function summaryHtml(r, sim, carry) {
+    var rows = '', k;
+    ['soldier', 'archer', 'knight', 'ram', 'catapult'].forEach(function (t) {
+      var sent = sim.sent[t] || 0; if (!sent) return;
+      var lost = r.lost[t] || 0;
+      rows += '<div class="sm-row"><span><img class="u-img sm" src="assets/unit-' + t + '.png" alt=""> ' + D.TROOPS[t].name + '</span><span>أرسلت ' + sent + ' · رجع ' + (r.survivors[t] || 0) + (lost ? ' · <b class="neg">خسرت ' + lost + '</b>' : '') + '</span></div>';
+    });
+    var dest = Object.keys(r.destroyed).map(function (t) { return BNAMES[t] + '×' + r.destroyed[t]; }).join('، ');
+    var cappedMsg = (r.loot.gold > carry || r.loot.food > carry) ? '<div class="result-line muted">الشنطة اتملت: كل جندي بيشيل ٢٠ بس، فحافظ على جنودك تاخد غنيمة أكبر.</div>' : '';
+    return '<div class="card sm-card">' + rows +
+      '<div class="sm-row"><span>اتهدم</span><span>' + (dest || 'لا شيء') + '</span></div>' +
+      (r.garrisonTotal ? '<div class="sm-row"><span>جنود العدو</span><span>قتلت ' + r.garrisonKilled + ' من ' + r.garrisonTotal + '</span></div>' : '') +
+      (r.mvp ? '<div class="sm-row"><span>الأفضل في المعركة</span><span><img class="u-img sm" src="assets/unit-' + r.mvp + '.png" alt=""> ' + D.TROOPS[r.mvp].name + '</span></div>' : '') +
+      '<div class="sm-row"><span>الوقت</span><span>' + r.seconds + ' ثانية</span></div></div>' + cappedMsg;
   }
 
   // ---------- missions ----------
@@ -1213,6 +1316,7 @@
   function renderAll() {
     if (!state) return;
     renderHud();
+    renderQuestCard();
     if (tab === 'village') renderVillage();
     else if (tab === 'army') renderArmy();
     else if (tab === 'map') renderMap();
@@ -1223,16 +1327,19 @@
 
   // ---------- desert hunts (now on the world map) ----------
   function huntModal(b) {
-    var cfg = D.BEASTS[b.type];
-    var hunters = (state.troops.soldier || 0) + (state.troops.archer || 0) + (state.troops.knight || 0);
+    var cfg = D.BEASTS[b.type], pv = E.huntPreview(state, b), st = pv.stats;
+    var ratio = Math.min(1, pv.have / pv.need), cls = pv.locked ? 'bad' : pv.canWin ? 'ok' : 'warn';
+    var verdict = pv.locked ? 'مقفول: محتاج قصر ' + D.PALACE_TIERS[pv.minPal].name + ' (مستوى ' + pv.minPal + ')' : pv.canWin ? 'جيشك يكفي، فرصتك كويسة' : pv.hunters ? 'جيشك أضعف من الوحش، هتخسر جنود' : 'مفيش صيادين';
     var html = '<div class="row-flex"><img class="u-img" src="assets/beast-' + b.type + '.png" alt="">' +
-      '<div class="grow"><h3>' + cfg.name + '</h3><div class="muted">' + cfg.desc + '</div></div></div>' +
-      '<div class="card"><div class="muted">الصيد:</div><b>🌾' + cfg.reward.food + (cfg.reward.coins ? ' · 💎' + cfg.reward.coins : '') + '</b></div>' +
-      '<div class="card"><div class="muted">قوة الوحش:</div><b>⚔️' + cfg.power + '</b><div class="muted">عندك ' + hunters + ' صياد (جنود ورماة وفرسان)</div></div>' +
-      '<div class="modal-actions"><button class="btn btn-danger" id="m-hunt" ' + (hunters ? '' : 'disabled') + '>ابعت الصيادين 🏹 (دقيقة)</button>' +
+      '<div class="grow"><h3>' + cfg.name + (b.elite ? ' <span class="elite-tag">نخبة ★</span>' : '') + '</h3><div class="muted">' + cfg.desc + '</div></div></div>' +
+      '<div class="pv-verdict ' + cls + '"><b>' + verdict + '</b><span>قوة الوحش ' + pv.need + ' · قوة صيادينك ' + Math.round(pv.have) + '</span></div>' +
+      '<div class="bar pv-bar"><div style="width:' + Math.round(ratio * 100) + '%"></div></div>' +
+      '<div class="card"><div class="muted">الصيد:</div><b><span class="ci">' + ICONS.food + '</span>' + st.food + (st.coins ? ' · <span class="ci">' + ICONS.gem + '</span>' + st.coins : '') + '</b>' +
+      (b.elite ? '<div class="muted">وحش نخبة: أقوى ×١.٨ وغنيمته ×٢.٥</div>' : '') + '</div>' +
+      '<div class="modal-actions"><button class="btn btn-danger" id="m-hunt" ' + (pv.hunters && !pv.locked ? '' : 'disabled') + '>ابعت الصيادين (دقيقة)</button>' +
       '<button class="btn" id="m-close">رجوع</button></div>';
     openModal(html);
-    if (hunters) {
+    if (pv.hunters && !pv.locked) {
       $('m-hunt').addEventListener('click', function () {
         var r = E.sendHunt(state, b.id, Date.now());
         closeModal();
@@ -1342,11 +1449,24 @@
     });
   }
 
+  function allianceObjectives() {
+    var wk = state.weekly && state.weekly.key === E.weekKey(Date.now()) ? state.weekly : { hunts: 0, wins: 0, loot: 0 };
+    var obj = [
+      { t: 'اصطد ٥ وحوش هذا الأسبوع', v: wk.hunts, g: 5 },
+      { t: 'اكسب ٣ غزوات', v: wk.wins, g: 3 },
+      { t: 'اجمع غنائم ٢٠٠٠', v: Math.round(wk.loot), g: 2000 }
+    ];
+    return '<div class="card"><b>مهام التحالف (إسهامك هذا الأسبوع)</b>' + obj.map(function (o) {
+      var p = Math.min(100, Math.round(o.v / o.g * 100));
+      return '<div class="al-obj"><div class="row-flex"><span class="grow">' + o.t + '</span><span class="muted">' + Math.min(o.v, o.g) + '/' + o.g + '</span></div><div class="bar"><div style="width:' + p + '%"></div></div></div>';
+    }).join('') + '<div class="muted" style="margin-top:6px">كل عضو بيساهم، وغنائم الغزوات بتتجمع في هدف التحالف فوق.</div></div>';
+  }
   function renderMyAlliance(a) {
     var body = $('alliance-body');
     body.innerHTML = '<h2>[' + esc(a.tag) + '] ' + esc(a.name) + ' 🛡️</h2>' +
       '<p class="muted">' + (a.memberCount || 0) + ' عضو</p>' +
       '<div class="card" id="al-weekly"><b>🏺 هدف الأسبوع</b><div id="al-weekly-body"><p class="muted">جاري التحميل...</p></div></div>' +
+      allianceObjectives() +
       '<h3>الأعضاء</h3><div id="al-members"><p class="muted">جاري التحميل...</p></div>' +
       '<h3>دردشة التحالف</h3><div id="al-chat" class="al-chat"></div>' +
       '<div id="chat-input-row" style="position:static;margin-top:8px">' +
