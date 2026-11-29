@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <title>ممالك النيل - ابنِ قريتك واحكم الخريطة</title>
-<link rel="stylesheet" href="css/style.css?v=1.21">
+<link rel="stylesheet" href="css/style.css?v=1.22">
 </head>
 <body>
 <div id="app">
@@ -50,10 +50,20 @@
   </main>
 
   <!-- الخريطة -->
-  <main id="screen-map" class="screen hidden page">
-    <h2>خريطة الممالك</h2>
-    <p class="hint">اغزُ ممالك الذكاء الاصطناعي ولاعبين حقيقيين وانهب مواردها. اللاعبين الجدد تحت حماية ٤٨ ساعة 🛡️</p>
-    <div id="map-list"></div>
+  <main id="screen-map" class="screen hidden">
+    <div id="wm-view">
+      <div id="wm-world"><canvas id="wm-canvas" width="2400" height="1800"></canvas><div id="wm-items"></div></div>
+    </div>
+    <div id="desert-hunts" class="hidden"></div>
+    <div id="wm-ctrl">
+      <button class="wm-btn" id="wm-zin" aria-label="تكبير">＋</button>
+      <button class="wm-btn" id="wm-zout" aria-label="تصغير">－</button>
+      <button class="wm-btn" id="wm-me" aria-label="قلعتي">🎯</button>
+      <button class="wm-btn" id="wm-fr" aria-label="أصدقائي">👥</button>
+      <button class="wm-btn" id="wm-lb" aria-label="عرش الممالك">🏆</button>
+    </div>
+    <canvas id="wm-mini" width="120" height="90"></canvas>
+    <div id="wm-legend"><span>👑 أنت</span><span class="g">● صديق</span><span class="b">● لاعب</span><span class="k">● ذكاء اصطناعي</span></div>
   </main>
 
   <!-- المهام -->
@@ -105,20 +115,11 @@
     <div id="alliance-body"></div>
   </main>
 
-  <!-- الصحراء -->
-  <main id="screen-desert" class="screen hidden">
-    <div id="desert-hunts"></div>
-    <div id="desert-pan">
-      <div id="desert-world"></div>
-    </div>
-  </main>
-
   <!-- التنقل -->
   <nav id="tabbar" class="hidden">
     <button class="tab" data-tab="village">🏰<span>القرية</span></button>
     <button class="tab" data-tab="army">⚔️<span>الجيش</span></button>
     <button class="tab" data-tab="map">🗺️<span>الخريطة</span></button>
-    <button class="tab" data-tab="desert">🏜️<span>الصحراء</span></button>
     <button class="tab" data-tab="missions">📜<span>المهام</span></button>
     <button class="tab" data-tab="alliance">🛡️<span>التحالف</span></button>
     <button class="tab" data-tab="friends">👥<span>الأصدقاء</span></button>
@@ -146,12 +147,12 @@
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
-<script src="js/data.js?v=1.21"></script>
-<script src="js/engine.js?v=1.21"></script>
-<script src="js/battle.js?v=1.21"></script>
-<script src="js/ai.js?v=1.21"></script>
-<script src="js/net.js?v=1.21"></script>
-<script src="js/sfx.js?v=1.21"></script>
-<script src="js/app.js?v=1.21"></script>
+<script src="js/data.js?v=1.22"></script>
+<script src="js/engine.js?v=1.22"></script>
+<script src="js/battle.js?v=1.22"></script>
+<script src="js/ai.js?v=1.22"></script>
+<script src="js/net.js?v=1.22"></script>
+<script src="js/sfx.js?v=1.22"></script>
+<script src="js/app.js?v=1.22"></script>
 </body>
 </html>

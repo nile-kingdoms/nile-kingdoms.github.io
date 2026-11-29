@@ -115,7 +115,7 @@
   };
   var HUNT_SECONDS = 60;
   var BEAST_RESPAWN_MS = 3600000;
-  var DESERT_BEASTS = 20;
+  var DESERT_BEASTS = 40;
   // هدف الغنائم الأسبوعي للتحالف
   var WEEKLY_LOOT_PER_MEMBER = 20000;
   var WEEKLY_REWARD_COINS = 25;

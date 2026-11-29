@@ -339,19 +339,24 @@
 
   function genDesert(s, nowTs) {
     var day = dayKey(nowTs);
-    if (s.desert && s.desert.day === day && Array.isArray(s.desert.beasts)) return;
-    var types = Object.keys(DATA.BEASTS);
+    if (s.desert && s.desert.v === 2 && s.desert.day === day && Array.isArray(s.desert.beasts)) return;
+    var W = 2400, H = 1800;
+    var types = ['scorpion', 'scorpion', 'scorpion', 'hyena', 'hyena', 'cobra', 'cobra', 'crocodile'];
     var beasts = [];
+    function farFromCenter(x, y) { return Math.abs(x - W / 2) > 200 || Math.abs(y - H / 2) > 150; }
     for (var i = 0; i < DATA.DESERT_BEASTS; i++) {
-      beasts.push({
-        id: 'b' + i,
-        type: types[Math.floor(Math.random() * types.length)],
-        x: 60 + Math.floor(Math.random() * 1480),
-        y: 60 + Math.floor(Math.random() * 1080),
-        deadUntil: 0
-      });
+      var x, y, t = 0;
+      do { x = 90 + Math.floor(Math.random() * (W - 180)); y = 90 + Math.floor(Math.random() * (H - 180)); t++; } while (!farFromCenter(x, y) && t < 20);
+      var ty = types[Math.floor(Math.random() * types.length)];
+      // crocodiles live near the Nile (east side)
+      if (ty === 'crocodile') { x = 1500 + Math.floor(Math.random() * 500); }
+      beasts.push({ id: 'b' + i, type: ty, x: x, y: y, deadUntil: 0 });
     }
-    s.desert = { day: day, beasts: beasts };
+    var chests = [];
+    for (var j = 0; j < 12; j++) {
+      chests.push({ id: 'c' + j, x: 100 + Math.floor(Math.random() * (W - 200)), y: 100 + Math.floor(Math.random() * (H - 200)), gold: 60 + Math.floor(Math.random() * 90), food: 60 + Math.floor(Math.random() * 90), nextAt: 0 });
+    }
+    s.desert = { v: 2, day: day, beasts: beasts, chests: chests };
   }
 
   function sendHunt(s, beastId, nowTs) {
