@@ -1869,8 +1869,10 @@
     var html = '<h3 style="text-align:center">بركة النيل 🌊</h3>' +
       '<p class="result-line">يوم ' + info.day + ' من ٧ في سلسلة دخولك! تعالى كل يوم لهدية أكبر.</p>' +
       '<p class="result-line">هدية النهارده: <b>' + parts.join(' · ') + '</b></p>' +
-      '<div class="modal-actions"><button class="btn btn-gold" id="m-streak">خد الهدية 🎁</button></div>';
+      '<div class="modal-actions"><button class="btn btn-gold" id="m-streak">خد الهدية 🎁</button>' +
+      '<button class="btn" id="m-streak-later" style="background:transparent;color:inherit;box-shadow:none;opacity:.75">افتحها بعدين</button></div>';
     openModal(html);
+    $('m-streak-later').addEventListener('click', function () { closeModal(); });
     $('m-streak').addEventListener('click', function () {
       E.claimStreak(state, NOW());
       SFX.win(); save(); renderAll(); closeModal();

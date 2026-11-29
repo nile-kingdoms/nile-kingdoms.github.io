@@ -184,7 +184,7 @@ h3 { font-size: 16px; margin: 14px 0 8px; color: var(--ink2); }
 
 /* مودال */
 #modal-backdrop {
-  position: fixed; inset: 0; background: rgba(30,22,12,.55); z-index: 20;
+  position: fixed; inset: 0; background: rgba(30,22,12,.42); z-index: 20;
   display: flex; align-items: flex-end; justify-content: center;
 }
 #modal {
