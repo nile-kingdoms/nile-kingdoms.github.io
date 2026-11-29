@@ -413,3 +413,47 @@ i[data-icon] svg, .res-ic svg { width: 100%; height: 100%; display: block; }
 .wm-badge.sh svg { width: 100%; height: 100%; display: block; }
 .wm-name { font-size: 13px; }
 #wm-world.far .wm-beast .beast-name { display: none; }
+
+/* v1.24: materials, gathering, worker */
+#hud { flex-wrap: wrap; }
+#hud .res.mat { flex: 1 1 28%; padding: 4px 4px; font-size: 13px; background: rgba(241,227,195,.1); }
+.ci { display: inline-block; width: 15px; height: 15px; vertical-align: -3px; margin-inline: 1px; }
+.ci svg { width: 100%; height: 100%; display: block; }
+.cost { white-space: normal; }
+.wm-node { z-index: 2; }
+.wm-nd { line-height: 0; filter: drop-shadow(0 3px 2px rgba(0,0,0,.35)); }
+.wm-nd svg { display: block; }
+.nd-tree svg { width: 40px; } .nd-stone svg { width: 40px; } .nd-ore svg { width: 42px; }
+.nd-tag { display: block; font-size: 10px; font-weight: 700; color: #3a2a10; background: rgba(255,248,225,.85); border-radius: 7px; padding: 0 5px; margin-top: 1px; white-space: nowrap; }
+#wm-world.far .nd-tag { display: none; }
+.wm-unit { pointer-events: none; z-index: 7; }
+.wu-fig { width: 36px; margin: 0 auto; line-height: 0; filter: drop-shadow(0 3px 2px rgba(0,0,0,.4)); }
+.wu-fig svg { display: block; width: 100%; }
+.wm-unit.walking .wu-fig svg { animation: wmwalk .4s ease-in-out infinite; }
+.wm-unit.mining .wu-fig svg { animation: wmmine .5s ease-in-out infinite; transform-origin: 50% 90%; }
+@keyframes wmmine { 0%,100% { transform: rotate(-10deg); } 50% { transform: rotate(14deg); } }
+.wu-name { background: #0f766e !important; font-size: 11px; }
+.wu-bar { width: 54px; height: 8px; margin: 0 auto 3px; background: rgba(0,0,0,.45); border-radius: 4px; overflow: hidden; border: 1px solid #fff; }
+.wu-bar div { height: 100%; width: 0; background: #22c55e; }
+#wm-target { position: absolute; width: 22px; height: 22px; margin: -11px 0 0 -11px; border: 3px solid #0f766e; border-radius: 50%; pointer-events: none; opacity: 0; z-index: 3; }
+#wm-target.on { opacity: .9; animation: wmring 1.2s ease-out infinite; }
+
+/* v1.24: SVG emoji replacements + modern polish */
+.ei { display: inline-block; width: 1.2em; height: 1.2em; vertical-align: -0.22em; line-height: 0; }
+.ei svg { width: 100%; height: 100%; display: block; }
+.ew { display: inline; }
+.big-emoji .ei { width: 1em; height: 1em; }
+.b-modal-img { width: 58px; height: 58px; object-fit: contain; flex: none; filter: drop-shadow(0 3px 3px rgba(0,0,0,.3)); }
+.u-img.sm { width: 34px; height: 34px; }
+#modal { border-radius: 22px; box-shadow: 0 12px 36px rgba(10,20,40,.4); }
+.btn { border-radius: 14px; box-shadow: 0 3px 0 rgba(0,0,0,.18); transition: transform .08s, box-shadow .08s; }
+.btn:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 1px 0 rgba(0,0,0,.18); }
+.btn-primary { background: linear-gradient(180deg, #2d7a4c, #1f6a3c); }
+.btn-gold { background: linear-gradient(180deg, #f5c542, #d99c12); }
+.card { border-radius: 16px; box-shadow: 0 2px 8px rgba(60,40,10,.12); }
+.build-opt { border-radius: 16px; }
+.build-opt .cost { display: flex; flex-wrap: wrap; gap: 2px 6px; justify-content: flex-end; max-width: 46%; font-size: 12px; }
+#toast { border-radius: 14px; }
+#hud { display: grid !important; grid-template-columns: repeat(3, 1fr); gap: 6px 8px; padding: 8px 10px; }
+#hud .res, #hud .res.mat { flex: none; padding: 5px 4px; font-size: 14px; min-width: 0; }
+#hud .res.mat { background: rgba(241,227,195,.1); font-size: 13px; }

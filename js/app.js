@@ -25,6 +25,13 @@
     gem: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12l4 6-10 12L2 9z" fill="#4fc3f7" stroke="#0b6a96" stroke-width="1.4" stroke-linejoin="round"/><path d="M2 9h20M9 3l-2 6 5 12 5-12-2-6" fill="none" stroke="#0b6a96" stroke-width="1.1" stroke-linejoin="round"/></svg>',
     coin: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="#f5c542" stroke="#a9780a" stroke-width="1.6"/><circle cx="12" cy="12" r="6.2" fill="none" stroke="#a9780a" stroke-width="1.2"/><path d="M12 7.5v9M9.6 9.6c0-1 1-1.6 2.4-1.6s2.4.7 2.4 1.6-1 1.5-2.4 1.8-2.4.9-2.4 1.9 1 1.7 2.4 1.7 2.4-.7 2.4-1.7" fill="none" stroke="#a9780a" stroke-width="1.2" stroke-linecap="round"/></svg>',
     food: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22V9" stroke="#8a6a1a" stroke-width="1.8" stroke-linecap="round"/><g fill="#e0b13a" stroke="#8a6a1a" stroke-width="1.1"><ellipse cx="12" cy="5" rx="2" ry="3.2"/><ellipse cx="8" cy="9" rx="2" ry="3.2" transform="rotate(-35 8 9)"/><ellipse cx="16" cy="9" rx="2" ry="3.2" transform="rotate(35 16 9)"/><ellipse cx="8.6" cy="14" rx="2" ry="3.2" transform="rotate(-35 8.6 14)"/><ellipse cx="15.4" cy="14" rx="2" ry="3.2" transform="rotate(35 15.4 14)"/></g></svg>',
+    wood: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="12" width="19" height="7.5" rx="3.5" fill="#a9692b" stroke="#5a3510" stroke-width="1.4"/><rect x="5.5" y="4.5" width="13" height="7.5" rx="3.5" fill="#c58540" stroke="#5a3510" stroke-width="1.4"/><circle cx="19" cy="15.7" r="2.2" fill="#e8c28a" stroke="#5a3510" stroke-width="1"/><circle cx="16.8" cy="8.2" r="2" fill="#e8c28a" stroke="#5a3510" stroke-width="1"/></svg>',
+    stone: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19l3-9 6-5 7 4 2 10z" fill="#9aa3ad" stroke="#4b535c" stroke-width="1.4" stroke-linejoin="round"/><path d="M6 10l6 2 7-3M12 12l-1 7" fill="none" stroke="#4b535c" stroke-width="1.1"/></svg>',
+    ore: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20l2-8 5-6 7 2 4 12z" fill="#5b6470" stroke="#2c323a" stroke-width="1.4" stroke-linejoin="round"/><path d="M9 11l2-4 3 3-2 5zM15 14l2-3 2 3-2 3z" fill="#f2b632" stroke="#8a5a0a" stroke-width="1"/></svg>',
+    tree: '<svg viewBox="0 0 44 54" aria-hidden="true"><rect x="19" y="30" width="7" height="20" rx="2" fill="#7a4a1d" stroke="#46280c" stroke-width="1.6"/><circle cx="22" cy="19" r="14" fill="#2f9e4f" stroke="#1b6a33" stroke-width="2"/><circle cx="12" cy="27" r="9" fill="#3cb55e" stroke="#1b6a33" stroke-width="2"/><circle cx="33" cy="26" r="9.5" fill="#34a855" stroke="#1b6a33" stroke-width="2"/><circle cx="18" cy="14" r="4" fill="#6fd68a" opacity=".6"/></svg>',
+    rock: '<svg viewBox="0 0 48 40" aria-hidden="true"><path d="M3 36l5-17 12-13 14 6 11 12 0 12z" fill="#a4acb6" stroke="#4b535c" stroke-width="2.2" stroke-linejoin="round"/><path d="M8 19l12 5 14-6M20 24l-3 12M34 18l4 16" fill="none" stroke="#5d6670" stroke-width="1.6"/><path d="M20 6l14 6-14 12z" fill="#c4cbd3" opacity=".7"/></svg>',
+    orevein: '<svg viewBox="0 0 48 40" aria-hidden="true"><path d="M3 36l4-15 10-14 15 3 12 14 3 12z" fill="#4f5762" stroke="#232930" stroke-width="2.2" stroke-linejoin="round"/><path d="M14 22l5-9 5 6-4 11zM28 26l4-8 5 7-4 8z" fill="#f2b632" stroke="#8a5a0a" stroke-width="1.4"/><path d="M21 12l3 2-3 3z" fill="#7dd3fc"/><circle cx="12" cy="30" r="2" fill="#7dd3fc"/></svg>',
+    worker: '<svg viewBox="0 0 40 52" aria-hidden="true"><path d="M30 6l4 3-12 22-3-2z" fill="#8a8f97" stroke="#3a3f46" stroke-width="1.5"/><path d="M30 6l7-1-2 6z" fill="#8a8f97" stroke="#3a3f46" stroke-width="1.2"/><path d="M20 30l-1 -2 3-2" stroke="#6b4423" stroke-width="3.4" stroke-linecap="round"/><circle cx="16" cy="13" r="6" fill="#f0c9a0" stroke="#7a5230" stroke-width="1.5"/><path d="M9.5 12a6.5 6.5 0 0113 0z" fill="#c9a227" stroke="#7a5d0a" stroke-width="1.5"/><path d="M9 21h14l3 16H6z" fill="#2563a8" stroke="#143a66" stroke-width="1.6" stroke-linejoin="round"/><path d="M10 37v11m10-11v11" stroke="#143a66" stroke-width="4.5" stroke-linecap="round"/><path d="M22 23l8-4" stroke="#f0c9a0" stroke-width="3.6" stroke-linecap="round"/></svg>',
     plus: IC('<path d="M12 5v14M5 12h14"/>'),
     minus: IC('<path d="M5 12h14"/>'),
     target: IC('<circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="2.2" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/>'),
@@ -50,9 +57,13 @@
   function costText(cost) {
     if (!cost) return 'مجاني';
     var parts = [];
-    if (cost.gold) parts.push('🪙' + fmt(cost.gold));
-    if (cost.food) parts.push('🌾' + fmt(cost.food));
+    D.RES_KEYS.forEach(function (k) { if (cost[k]) parts.push('<i class="ci">' + ICONS[k === 'gold' ? 'coin' : k] + '</i>' + fmt(cost[k])); });
     return parts.join(' ');
+  }
+  function missingMsg(cost) {
+    var m = E.missingList(state, cost);
+    if (!m.length) return 'الموارد مش كفاية';
+    return 'ناقصك: ' + m.map(function (x) { return D.RES_NAMES[x.k] + ' ' + fmt(x.n); }).join(' · ');
   }
   function toast(msg) {
     var t = $('toast');
@@ -103,6 +114,9 @@
     $('res-gold').textContent = fmt(state.res.gold) + '/' + fmt(E.storageCap(state));
     $('res-food').textContent = fmt(state.res.food);
     $('res-coins').textContent = state.coins;
+    $('res-wood').textContent = fmt(state.res.wood || 0);
+    $('res-stone').textContent = fmt(state.res.stone || 0);
+    $('res-ore').textContent = fmt(state.res.ore || 0);
   }
 
   // ---------- village ----------
@@ -256,7 +270,7 @@
     var lvl = E.lvlOf(b);
     var lv = cfg.levels[lvl - 1];
     var nowT = Date.now();
-    var html = '<div class="row-flex"><span class="big-emoji">' + cfg.emoji + '</span>' +
+    var html = '<div class="row-flex"><img class="b-modal-img" src="assets/bld-' + b.type + '.png" alt="">' +
       '<div class="grow"><h3>' + cfg.name + ' <span class="pill">مس ' + lvl + '</span></h3>' +
       '<div class="muted">' + cfg.desc + '</div></div></div>';
     if (b.readyAt) {
@@ -281,7 +295,7 @@
       var next = cfg.levels[b.lvl];
       var afford = E.canAfford(state, next.cost);
       actions += '<button class="btn btn-primary" id="m-up" ' + (afford ? '' : 'disabled') + '>ترقية لمس ' + (b.lvl + 1) + ' (' + costText(next.cost) + ' · ' + fmtTime(next.time * 1000) + ')</button>';
-      if (!afford) actions += '<div class="cost no" style="text-align:center">الموارد مش كفاية</div>';
+      if (!afford) actions += '<div class="cost no" style="text-align:center">' + missingMsg(next.cost) + '</div>';
     } else if (b.lvl >= cfg.levels.length) {
       actions += '<div class="muted" style="text-align:center">وصل لأعلى مستوى ⭐</div>';
     } else {
@@ -314,7 +328,7 @@
       var cost = cfg.levels[0].cost;
       var afford = E.canAfford(state, cost);
       html += '<div class="build-opt" data-type="' + type + '" ' + (afford ? '' : 'style="opacity:.45"') + '>' +
-        '<span class="big-emoji">' + cfg.emoji + '</span>' +
+        '<img class="b-modal-img" src="assets/bld-' + type + '.png" alt="">' +
         '<div class="grow"><b>' + cfg.name + '</b><div class="muted">' + cfg.desc + '</div></div>' +
         '<span class="cost' + (afford ? '' : ' no') + '">' + costText(cost) + '</span></div>';
     });
@@ -324,7 +338,7 @@
       el.addEventListener('click', function () {
         var type = el.dataset.type;
         var cfg = D.BUILDINGS[type];
-        if (!E.canAfford(state, cfg.levels[0].cost)) { toast('الموارد مش كفاية'); return; }
+        if (!E.canAfford(state, cfg.levels[0].cost)) { toast(missingMsg(cfg.levels[0].cost)); return; }
         placing = type;
         closeModal();
         switchTab('village');
@@ -359,7 +373,7 @@
       var t = D.TROOPS[item.troop];
       var div = document.createElement('div');
       div.className = 'queue-item';
-      div.innerHTML = '<span>' + t.emoji + '</span><span class="grow">' + t.name + ' ×' + item.count + '</span>' +
+      div.innerHTML = '<img class="u-img sm" src="assets/unit-' + item.troop + '.png" alt=""><span class="grow">' + t.name + ' ×' + item.count + '</span>' +
         '<span>⏳ ' + fmtTime(item.readyAt - nowT) + '</span>' +
         '<button class="btn btn-small btn-gold" data-i="' + i + '">💎</button>';
       q.appendChild(div);
@@ -500,7 +514,7 @@
       }
       for (i = 0; i < 90; i++) {
         x = rnd() * WORLD_W; y = rnd() * WORLD_H; var kind = Math.floor(rnd() * 5), sc = .6 + rnd() * .6;
-        if (kind < 2) palm(x, y, sc); else if (kind === 2) rock(x, y, sc); else if (kind === 3) cactus(x, y, sc * .8); else pillar(x, y, sc * .8);
+        if (kind < 3) cactus(x, y, sc * .8); else pillar(x, y, sc * .8);
       }
       // pyramids landmark (north-west)
       c.textAlign = 'center';
@@ -631,10 +645,78 @@
         });
       wm.items[ch.id].chest = ch;
     });
+    // gatherable nodes
+    E.genNodes(state);
+    state.nodes.list.forEach(function (n) {
+      var ic = n.type === 'tree' ? 'tree' : n.type === 'stone' ? 'rock' : 'orevein';
+      addItem(n.id, 'node', n.x, n.y, '<div class="wm-nd nd-' + n.type + '">' + ICONS[ic] + '</div><span class="nd-tag">' + D.NODE_TYPES[n.type].name + '</span>', function () { sendUnitToNode(n); });
+      wm.items[n.id].node = n;
+    });
+    // my worker unit
+    addItem('unit', 'unit', state.unit.x, state.unit.y, '<div class="wu-bar hidden"><div></div></div><div class="bw wu-fig">' + ICONS.worker + '</div><div class="wm-name wu-name">عاملك</div>', function () {});
+    wm.items.unit.el.style.zIndex = 7;
     wm.key = worldKey();
     updateWorld();
     drawMini();
     applyView();
+  }
+
+
+  // ---------- my worker: walk anywhere, gather from trees and rocks ----------
+  var UNIT_SPEED = 150;
+  function clampW(x, y) { return { x: Math.max(40, Math.min(WORLD_W - 40, x)), y: Math.max(40, Math.min(WORLD_H - 40, y)) }; }
+  function setUnitTarget(x, y) {
+    var p = clampW(x, y);
+    wm.u = wm.u || {};
+    wm.u.tx = p.x; wm.u.ty = p.y; wm.u.moving = true; wm.u.gathering = false;
+    var u = wm.items.unit;
+    if (u) u.el.querySelector('.wu-bar').classList.add('hidden');
+    var m = $('wm-target');
+    if (!m) { m = document.createElement('div'); m.id = 'wm-target'; $('wm-items').appendChild(m); }
+    m.style.left = p.x + 'px'; m.style.top = p.y + 'px'; m.className = 'on';
+  }
+  function sendUnitToNode(n) {
+    if (n.nextAt > Date.now()) { toast('اتجمّع، هيرجع بعد ' + fmtTime(n.nextAt - Date.now())); return; }
+    setUnitTarget(n.x + 18, n.y + 12);
+    wm.u.act = n.id;
+    toast('عاملك رايح لـ' + D.NODE_TYPES[n.type].name);
+  }
+  function unitStep(dt) {
+    var u = wm.items.unit;
+    if (!u || !wm.u || !state) return;
+    var r = wm.u, st = state.unit;
+    var nowT = Date.now();
+    if (r.moving) {
+      var dx = r.tx - st.x, dy = r.ty - st.y, d = Math.sqrt(dx * dx + dy * dy);
+      if (d < 4) {
+        r.moving = false;
+        var m = $('wm-target'); if (m) m.className = '';
+        if (r.act) {
+          var nd = wm.items[r.act] && wm.items[r.act].node;
+          if (!nd || nd.nextAt > nowT) { r.act = null; }
+          else { r.gathering = true; r.t0 = nowT; u.el.querySelector('.wu-bar').classList.remove('hidden'); }
+        }
+      } else {
+        var stp = Math.min(d, UNIT_SPEED * dt);
+        st.x += dx / d * stp; st.y += dy / d * stp;
+        if (Math.abs(dx) > 1) { var f = dx > 0 ? 1 : -1; if (f !== r.flip) { r.flip = f; u.el.querySelector('.wu-fig').style.transform = 'scaleX(' + f + ')'; } }
+        u.el.style.left = st.x + 'px'; u.el.style.top = st.y + 'px';
+        u.x = st.x; u.y = st.y;
+      }
+    }
+    u.el.classList.toggle('walking', !!r.moving);
+    u.el.classList.toggle('mining', !!r.gathering);
+    if (r.gathering) {
+      var nd2 = wm.items[r.act].node, cfg = D.NODE_TYPES[nd2.type];
+      var pr = (nowT - r.t0) / cfg.time;
+      u.el.querySelector('.wu-bar div').style.width = Math.min(100, pr * 100) + '%';
+      if (pr >= 1) {
+        r.gathering = false; r.act = null;
+        u.el.querySelector('.wu-bar').classList.add('hidden');
+        var res = E.gatherNode(state, nd2.id, nowT);
+        if (res.ok) { SFX.collect(); toast('+' + res.amount + ' ' + D.RES_NAMES[res.res]); save(); renderHud(); updateWorld(); }
+      }
+    }
   }
 
   // monsters walk around their home spot
@@ -642,6 +724,7 @@
   function walkLoop(ts) {
     requestAnimationFrame(walkLoop);
     var dt = Math.min(0.1, (ts - lastWalk) / 1000); lastWalk = ts;
+    if (wm.ready && state && wm.items.unit) unitStep(dt);
     if (!wm.ready || tab !== 'map' || !state || !state.desert) return;
     var nowT = Date.now();
     var hunting = {};
@@ -716,6 +799,10 @@
         it.el.querySelector('.beast-name').classList.toggle('hidden', dead);
         if (dead) it.el.querySelector('.beast-timer').textContent = '⏳ ' + fmtTime(it.beast.deadUntil - nowT);
         it.el.querySelector('.wm-hunting').classList.toggle('hidden', !hunting[id]);
+      } else if (it.node) {
+        var nd = it.node.nextAt > nowT;
+        it.el.classList.toggle('dead', nd);
+        it.el.querySelector('.nd-tag').textContent = nd ? '⏳ ' + fmtTime(it.node.nextAt - nowT) : D.NODE_TYPES[it.node.type].name;
       } else if (it.chest) {
         it.el.classList.toggle('dead', it.chest.nextAt > nowT);
       }
@@ -766,6 +853,13 @@
       zoomAt(e.deltaY < 0 ? 1.15 : 1 / 1.15, e.clientX - r.left, e.clientY - r.top);
     }, { passive: false });
     function vc() { var v = $('wm-view'); return { x: v.clientWidth / 2, y: v.clientHeight / 2 }; }
+    view.addEventListener('click', function (e) {
+      if (wm.moved || !state) return;
+      var r = view.getBoundingClientRect();
+      setUnitTarget((e.clientX - r.left - wm.tx) / wm.s, (e.clientY - r.top - wm.ty) / wm.s);
+      if (wm.u) wm.u.act = null;
+    });
+    $('wm-un').addEventListener('click', function () { centerOn(state.unit.x, state.unit.y, 0.9); });
     $('wm-zin').addEventListener('click', function () { var c = vc(); zoomAt(1.3, c.x, c.y); });
     $('wm-zout').addEventListener('click', function () { var c = vc(); zoomAt(1 / 1.3, c.x, c.y); });
     $('wm-me').addEventListener('click', function () { centerOn(WORLD_W / 2, WORLD_H / 2, 0.7); });

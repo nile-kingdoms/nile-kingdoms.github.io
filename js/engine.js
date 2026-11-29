@@ -10,7 +10,7 @@
   function newGame(name) {
     var s = {
       v: 1, name: name || 'غازي',
-      res: { gold: DATA.START.gold, food: DATA.START.food },
+      res: { gold: DATA.START.gold, food: DATA.START.food, wood: DATA.START.wood, stone: DATA.START.stone, ore: DATA.START.ore },
       coins: DATA.START.coins,
       buildings: [], nextBId: 1,
       troops: { soldier: 5, archer: 0, knight: 0, ram: 0, catapult: 0 },
@@ -88,11 +88,17 @@
   }
   function canAfford(s, cost) {
     if (!cost) return true;
-    return (!cost.gold || s.res.gold >= cost.gold) && (!cost.food || s.res.food >= cost.food);
+    return DATA.RES_KEYS.every(function (k) { return !cost[k] || (s.res[k] || 0) >= cost[k]; });
+  }
+  function missingList(s, cost) {
+    var out = [];
+    if (!cost) return out;
+    DATA.RES_KEYS.forEach(function (k) { var need = (cost[k] || 0) - (s.res[k] || 0); if (need > 0) out.push({ k: k, n: Math.ceil(need) }); });
+    return out;
   }
   function pay(s, cost) {
     if (!canAfford(s, cost)) return false;
-    if (cost) { s.res.gold -= (cost.gold || 0); s.res.food -= (cost.food || 0); }
+    if (cost) DATA.RES_KEYS.forEach(function (k) { s.res[k] = (s.res[k] || 0) - (cost[k] || 0); });
     return true;
   }
 
@@ -242,6 +248,8 @@
     Object.keys(DATA.TROOPS).forEach(function (k) { s.troops[k] = s.troops[k] || 0; });
     if (!Array.isArray(s.training)) s.training = [];
     if (!s.res || typeof s.res !== 'object') s.res = { gold: DATA.START.gold, food: DATA.START.food };
+    ['wood', 'stone', 'ore'].forEach(function (k) { if (typeof s.res[k] !== 'number') s.res[k] = DATA.START[k]; });
+    if (!s.unit || typeof s.unit.x !== 'number') s.unit = { x: 1290, y: 960 };
     if (typeof s.coins !== 'number') s.coins = DATA.START.coins;
     if (!s.bestStars || typeof s.bestStars !== 'object') s.bestStars = {};
     if (!s.stats || typeof s.stats !== 'object') s.stats = {};
@@ -415,6 +423,44 @@
     }
   }
 
+
+  // ---------- map gathering: trees, stone rocks, ore veins ----------
+  function genNodes(s) {
+    if (s.nodes && s.nodes.v === 1 && Array.isArray(s.nodes.list)) return;
+    var seed = 424242;
+    function rnd() { seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0; return seed / 4294967296; }
+    var W = 2400, H = 1800, list = [], id = 0;
+    function cluster(type, centers, per, spread, xr) {
+      for (var c = 0; c < centers; c++) {
+        var cx = xr ? xr[0] + rnd() * (xr[1] - xr[0]) : 140 + rnd() * (W - 280), cy = 140 + rnd() * (H - 280);
+        for (var k = 0; k < per[0] + Math.floor(rnd() * (per[1] - per[0] + 1)); k++) {
+          var x = Math.max(60, Math.min(W - 60, cx + (rnd() - .5) * spread)), y = Math.max(60, Math.min(H - 60, cy + (rnd() - .5) * spread * .7));
+          if (Math.abs(x - W / 2) < 190 && Math.abs(y - H / 2) < 150) continue;
+          list.push({ id: 'n' + (id++), type: type, x: Math.round(x), y: Math.round(y), nextAt: 0 });
+        }
+      }
+    }
+    cluster('tree', 11, [3, 5], 200);
+    cluster('stone', 8, [2, 3], 150);
+    cluster('ore', 5, [2, 3], 120, [100, 900]);
+    s.nodes = { v: 1, list: list };
+  }
+  function gatherNode(s, id, t) {
+    genNodes(s);
+    var n = null;
+    s.nodes.list.forEach(function (x) { if (x.id === id) n = x; });
+    if (!n) return { ok: false, err: 'مش موجود' };
+    if (n.nextAt > t) return { ok: false, err: 'اتجمّع، هيرجع بعد شوية' };
+    var cfg = DATA.NODE_TYPES[n.type];
+    var mult = 1 + 0.25 * (palaceLevel(s) - 1);
+    var amt = Math.round((cfg.min + Math.random() * (cfg.max - cfg.min)) * mult);
+    var cap = storageCap(s);
+    s.res[cfg.res] = Math.min(Math.max(cap, s.res[cfg.res] || 0), (s.res[cfg.res] || 0) + amt);
+    n.nextAt = t + cfg.respawn;
+    track(s, cfg.res + '_gathered', amt);
+    return { ok: true, res: cfg.res, amount: amt };
+  }
+
   var api = {
     newGame: newGame, tick: tick, dayKey: dayKey, migrate: migrate,
     streakInfo: streakInfo, claimStreak: claimStreak,
@@ -425,7 +471,7 @@
     placeBuilding: placeBuilding, startUpgrade: startUpgrade, speedUp: speedUp, speedUpCost: speedUpCost,
     collect: collect, train: train, track: track, claimMission: claimMission,
     storageCap: storageCap, armySpace: armySpace, armyUsed: armyUsed, queuedSpace: queuedSpace,
-    palaceLevel: palaceLevel, maxLevelFor: maxLevelFor, canPlace: canPlace, canAfford: canAfford,
+    palaceLevel: palaceLevel, maxLevelFor: maxLevelFor, canPlace: canPlace, canAfford: canAfford, missingList: missingList, genNodes: genNodes, gatherNode: gatherNode,
     hasBarracks: hasBarracks, buildingReady: buildingReady, byId: byId, lvlOf: lvlOf
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;

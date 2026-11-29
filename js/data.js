@@ -85,6 +85,29 @@
     }
   };
 
+  // v1.24: buildings now cost gathered materials (wood, stone, ore) as well
+  var MAT_COSTS = {
+    palace: [null, { gold: 500, wood: 300, stone: 200 }, { gold: 1500, food: 1000, wood: 800, stone: 600, ore: 200 }, { gold: 4000, food: 2500, wood: 2000, stone: 1600, ore: 800 }],
+    mine: [{ food: 100, wood: 60, stone: 40 }, { food: 300, wood: 200, stone: 150 }, { food: 900, wood: 500, stone: 400, ore: 100 }, { food: 2500, gold: 1000, wood: 1200, stone: 900, ore: 400 }],
+    farm: [{ gold: 100, wood: 80 }, { gold: 300, wood: 250 }, { gold: 900, wood: 600, stone: 150 }, { gold: 2500, wood: 1500, stone: 500, ore: 100 }],
+    storage: [{ wood: 150, stone: 120 }, { gold: 400, wood: 500, stone: 400 }, { gold: 1500, wood: 1200, stone: 1000, ore: 150 }, { gold: 4500, wood: 3000, stone: 2500, ore: 600 }],
+    barracks: [{ gold: 150, wood: 120, stone: 80, ore: 40 }, { gold: 600, wood: 400, stone: 300, ore: 150 }, { gold: 2000, wood: 1000, stone: 800, ore: 500 }, { gold: 5000, wood: 2500, stone: 2000, ore: 1400 }],
+    camp: [{ food: 150, wood: 120 }, { food: 600, wood: 400, stone: 100 }, { food: 1800, wood: 1000, stone: 400 }, { food: 4500, wood: 2500, stone: 1000, ore: 200 }],
+    tower: [{ stone: 150, ore: 60 }, { gold: 600, stone: 500, ore: 200 }, { gold: 2000, stone: 1200, ore: 600 }, { gold: 5000, stone: 3000, ore: 1600 }],
+    wall: [{ stone: 40 }, { stone: 150, ore: 20 }, { stone: 500, ore: 100 }, { stone: 1600, ore: 400 }]
+  };
+  Object.keys(MAT_COSTS).forEach(function (t) {
+    MAT_COSTS[t].forEach(function (c, i) { BUILDINGS[t].levels[i].cost = c; });
+  });
+  var RES_KEYS = ['gold', 'food', 'wood', 'stone', 'ore'];
+  var RES_NAMES = { gold: 'ذهب', food: 'طعام', wood: 'خشب', stone: 'حجر', ore: 'خام' };
+  // gatherable map nodes (the worker walks to them and gathers)
+  var NODE_TYPES = {
+    tree: { name: 'شجرة', res: 'wood', min: 60, max: 100, respawn: 600000, time: 5000 },
+    stone: { name: 'صخرة حجر', res: 'stone', min: 50, max: 90, respawn: 720000, time: 6000 },
+    ore: { name: 'عرق خام', res: 'ore', min: 25, max: 45, respawn: 1200000, time: 8000 }
+  };
+
   var TROOPS = {
     soldier: { name: 'جندي', emoji: '🗡️', hp: 110, dps: 22, speed: 1.1, range: 0.7, cost: { food: 25 }, time: 20, space: 1, desc: 'رخيص وسريع، عماد أي جيش.' },
     archer: { name: 'رامي سهام', emoji: '🏹', hp: 65, dps: 34, speed: 1.0, range: 3.2, cost: { food: 45 }, time: 35, space: 1, desc: 'يضرب من بعيد، بس هش.' },
@@ -98,6 +121,8 @@
     { id: 'collect_food', text: 'اجمع 500 طعام من المزارع', goal: 500, metric: 'food_collected', reward: 5 },
     { id: 'train_10', text: 'درّب 10 جنود', goal: 10, metric: 'troops_trained', reward: 5 },
     { id: 'build_1', text: 'ابنِ أو طوّر مبنى واحد', goal: 1, metric: 'buildings_done', reward: 8 },
+    { id: 'gather_wood', text: 'اقطع 150 خشب من الأشجار', goal: 150, metric: 'wood_gathered', reward: 5 },
+    { id: 'gather_stone', text: 'استخرج 100 حجر من الصخور', goal: 100, metric: 'stone_gathered', reward: 5 },
     { id: 'attack_1', text: 'اشن غزوة واحدة', goal: 1, metric: 'attacks', reward: 10 },
     { id: 'attack_3', text: 'اشن 3 غزوات', goal: 3, metric: 'attacks', reward: 20 },
     { id: 'win_star', text: 'اكسب نجمة على الأقل في غزوة', goal: 1, metric: 'stars_won', reward: 10 },
@@ -163,7 +188,8 @@
     NILE_EVENT: NILE_EVENT,
     BANNED_WORDS: BANNED_WORDS, filterText: filterText, CHAT_TERMS: CHAT_TERMS,
     GRID: GRID,
-    START: { gold: 800, food: 600, coins: 20 },
+    START: { gold: 800, food: 600, coins: 20, wood: 400, stone: 300, ore: 100 },
+    RES_KEYS: RES_KEYS, RES_NAMES: RES_NAMES, NODE_TYPES: NODE_TYPES,
     BASE_CAP: 1500,          // resource cap before storage buildings
     BASE_ARMY: 10,           // army space before camps
     COIN_PER_MINUTE: 1,      // speed-up cost: 1 coin per started 2 minutes remaining
